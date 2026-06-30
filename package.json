@@ -1,0 +1,62 @@
+{
+  "name": "commflow",
+  "version": "0.0.1",
+  "description": "Framework-agnostic communication orchestration layer for Node.js across request, SSE, RPC, and socket flows with VextJS-first integration.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node scripts/smoke.mjs",
+    "pack:dry": "npm pack --dry-run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run pack:dry"
+  },
+  "keywords": [
+    "commflow",
+    "communication",
+    "request",
+    "sse",
+    "rpc",
+    "socket",
+    "websocket",
+    "nodejs",
+    "typescript",
+    "framework-agnostic",
+    "vextjs"
+  ],
+  "author": "rocky <rockyshi1993@gmail.com>",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vextjs/commflow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vextjs/commflow/issues"
+  },
+  "homepage": "https://github.com/vextjs/commflow#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.0.13",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3"
+  }
+}
