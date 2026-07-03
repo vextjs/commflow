@@ -1,0 +1,105 @@
+[
+  {
+    "type": "file",
+    "name": "index",
+    "label": "首页"
+  },
+  {
+    "type": "section-header",
+    "label": "开始使用"
+  },
+  {
+    "type": "file",
+    "name": "user-manual",
+    "label": "开始使用"
+  },
+  {
+    "type": "file",
+    "name": "runtime-guides",
+    "label": "功能总览"
+  },
+  {
+    "type": "section-header",
+    "label": "通信功能"
+  },
+  {
+    "type": "file",
+    "name": "request",
+    "label": "Request 使用"
+  },
+  {
+    "type": "file",
+    "name": "sse",
+    "label": "SSE 使用"
+  },
+  {
+    "type": "file",
+    "name": "rpc",
+    "label": "RPC 使用"
+  },
+  {
+    "type": "file",
+    "name": "socket",
+    "label": "Socket 使用"
+  },
+  {
+    "type": "section-header",
+    "label": "配置与恢复"
+  },
+  {
+    "type": "file",
+    "name": "configuration",
+    "label": "配置指南"
+  },
+  {
+    "type": "file",
+    "name": "errors-and-retries",
+    "label": "错误与重试"
+  },
+  {
+    "type": "file",
+    "name": "troubleshooting",
+    "label": "FAQ 与排错"
+  },
+  {
+    "type": "section-header",
+    "label": "集成"
+  },
+  {
+    "type": "file",
+    "name": "vext-integration",
+    "label": "VextJS 集成方向"
+  },
+  {
+    "type": "section-header",
+    "label": "当前版本与参考"
+  },
+  {
+    "type": "file",
+    "name": "quick-start",
+    "label": "当前包快速验证"
+  },
+  {
+    "type": "file",
+    "name": "manifest-api",
+    "label": "Manifest API"
+  },
+  {
+    "type": "file",
+    "name": "transports",
+    "label": "通信能力地图"
+  },
+  {
+    "type": "file",
+    "name": "request-preview",
+    "label": "Request 预览"
+  },
+  {
+    "type": "divider"
+  },
+  {
+    "type": "file",
+    "name": "doc-index",
+    "label": "文档地图"
+  }
+]

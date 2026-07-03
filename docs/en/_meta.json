@@ -1,0 +1,105 @@
+[
+  {
+    "type": "file",
+    "name": "index",
+    "label": "Home"
+  },
+  {
+    "type": "section-header",
+    "label": "Get Started"
+  },
+  {
+    "type": "file",
+    "name": "user-manual",
+    "label": "Start Here"
+  },
+  {
+    "type": "file",
+    "name": "runtime-guides",
+    "label": "Feature Overview"
+  },
+  {
+    "type": "section-header",
+    "label": "Communication Features"
+  },
+  {
+    "type": "file",
+    "name": "request",
+    "label": "Request Usage"
+  },
+  {
+    "type": "file",
+    "name": "sse",
+    "label": "SSE Usage"
+  },
+  {
+    "type": "file",
+    "name": "rpc",
+    "label": "RPC Usage"
+  },
+  {
+    "type": "file",
+    "name": "socket",
+    "label": "Socket Usage"
+  },
+  {
+    "type": "section-header",
+    "label": "Configuration And Recovery"
+  },
+  {
+    "type": "file",
+    "name": "configuration",
+    "label": "Configuration"
+  },
+  {
+    "type": "file",
+    "name": "errors-and-retries",
+    "label": "Errors And Retries"
+  },
+  {
+    "type": "file",
+    "name": "troubleshooting",
+    "label": "Troubleshooting"
+  },
+  {
+    "type": "section-header",
+    "label": "Integration"
+  },
+  {
+    "type": "file",
+    "name": "vext-integration",
+    "label": "VextJS Integration"
+  },
+  {
+    "type": "section-header",
+    "label": "Current Version And Reference"
+  },
+  {
+    "type": "file",
+    "name": "quick-start",
+    "label": "Current Package Quick Check"
+  },
+  {
+    "type": "file",
+    "name": "manifest-api",
+    "label": "Manifest API"
+  },
+  {
+    "type": "file",
+    "name": "transports",
+    "label": "Transport Map"
+  },
+  {
+    "type": "file",
+    "name": "request-preview",
+    "label": "Request Preview"
+  },
+  {
+    "type": "divider"
+  },
+  {
+    "type": "file",
+    "name": "doc-index",
+    "label": "Documentation Index"
+  }
+]

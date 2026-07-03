@@ -1,0 +1,22 @@
+{
+  "name": "commflow-website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rspress dev",
+    "build": "rspress build",
+    "preview": "rspress preview"
+  },
+  "engines": {
+    "node": ">=20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "@rspress/core": "^2.0.15",
+    "@rspress/plugin-sitemap": "^2.0.15"
+  },
+  "devDependencies": {
+    "@types/node": "24.0.13",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,18 @@
+:root {
+  --rp-c-brand: #0f766e;
+  --rp-c-brand-dark: #115e59;
+  --rp-c-brand-darker: #134e4a;
+  --rp-c-brand-light: #14b8a6;
+  --rp-c-brand-lighter: #5eead4;
+  --rp-home-hero-name-background: linear-gradient(110deg, #0f766e 10%, #0ea5e9 90%);
+  --rp-home-hero-name-color: transparent;
+}
+
+.rspress-home-hero .rspress-home-hero-tagline {
+  max-width: 720px;
+}
+
+.rspress-doc h2 code,
+.rspress-doc h3 code {
+  font-size: 0.86em;
+}

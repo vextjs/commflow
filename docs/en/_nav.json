@@ -1,0 +1,11 @@
+[
+  {
+    "text": "Start",
+    "link": "/user-manual",
+    "activeMatch": "^/(user-manual|runtime-guides|request|sse|rpc|socket|configuration|errors-and-retries|vext-integration|troubleshooting|quick-start|manifest-api|transports|request-preview|doc-index)"
+  },
+  {
+    "text": "GitHub",
+    "link": "https://github.com/vextjs/commflow"
+  }
+]
