@@ -1,21 +1,6 @@
-# RPC Usage
+# RPC
 
-> This page is the user-facing RPC chapter. It uses the `vextjs-rpc` model of routers, procedures, typed clients, streaming, metadata, resolvers, and VextJS-first integration as a reference for how the future `commflow` RPC runtime should be used. `commflow@0.0.1` does not ship RPC runtime yet, so the APIs below are documentation-first target behavior.
-
-## Contents
-
-- [When To Use It](#when-to-use-it)
-- [Core Concepts](#core-concepts)
-- [Define A Shared Contract](#define-a-shared-contract)
-- [Call A Unary Procedure](#call-a-unary-procedure)
-- [Streaming RPC](#streaming-rpc)
-- [VextJS Integration](#vextjs-integration)
-- [Generic Client](#generic-client)
-- [Metadata And Context Propagation](#metadata-and-context-propagation)
-- [Service Discovery And Load Balancing](#service-discovery-and-load-balancing)
-- [Retry Boundaries](#retry-boundaries)
-- [Error Handling](#error-handling)
-- [Request Versus RPC](#request-versus-rpc)
+> Complete contract: organize RPC calls with routers, procedures, typed clients, streaming, metadata, and resolvers. The user model follows the mature patterns in `vextjs-rpc`. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
 
 ## When To Use It
 
@@ -77,7 +62,7 @@ export const userRpc = createCommflowRpcRouter({
 export type UserRpc = typeof userRpc;
 ```
 
-The schema syntax above is a target-shape example. The actual schema adapter must be frozen during implementation; the user-facing requirement is that input, output, context, and procedure kind live in one shared contract.
+The schema syntax above expresses the user contract: input, output, context, and procedure kind live in one shared router. The concrete schema adapter may change without changing this user model.
 
 ## Call A Unary Procedure
 
@@ -110,7 +95,7 @@ Group procedures by business domain:
 
 ## Streaming RPC
 
-RPC should not be limited to unary calls. Following the `vextjs-rpc` model, future `commflow` RPC should distinguish three streaming procedure styles:
+RPC should not be limited to unary calls. Following the `vextjs-rpc` user model, `commflow` RPC distinguishes three streaming procedure styles:
 
 | Type | Use case |
 | --- | --- |
@@ -171,26 +156,88 @@ for await (const reply of rpc.chat.echo({ roomId: 'room-1' }, messages())) {
 
 ## VextJS Integration
 
-VextJS is the first target consumer for `commflow`. The recommended RPC experience should be one plugin that registers the server entry and mounts the client at `app.rpc`.
+VextJS is the first target consumer for `commflow`. The host route owns the RPC path. `commflow` RPC provides the handler, context bridge, and typed client; it should not hide server entry registration inside a plugin.
 
 ```ts
-import { commflowRpcPlugin, staticResolver } from 'commflow/vextjs';
+import { createCommflowRpcClient, createCommflowRpcHandler, staticResolver } from 'commflow';
+import { definePlugin, defineRoutes } from 'vextjs';
 import { appRpc } from '../contracts/rpc';
 
-export default commflowRpcPlugin({
+export const appRpcHandler = createCommflowRpcHandler({
   router: appRpc,
-  resolver: staticResolver({
-    user: ['http://user-service:3000/rpc'],
-    order: ['http://order-service:3000/rpc']
-  }),
-  path: '/rpc',
   createContext: async ({ app, request }) => ({
     app,
     request,
     services: app.services,
-    auth: request.user,
-    requestId: request.headers['x-request-id'],
+    auth: request.auth,
+    requestId: request.requestId || request.headers['x-request-id'],
     traceparent: request.headers.traceparent
+  })
+});
+
+export const rpcRoutes = defineRoutes((app) => {
+  app.post('/rpc', { auth: true }, async (request, response) => {
+    return appRpcHandler.handleVext(request, response);
+  });
+});
+
+export default definePlugin({
+  name: 'commflow-rpc',
+  setup(app) {
+    app.extend('rpc', createCommflowRpcClient({
+      router: appRpc,
+      resolver: staticResolver({
+        user: ['http://user-service:3000/rpc'],
+        order: ['http://order-service:3000/rpc']
+      }),
+      metadata: () => ({
+        source: 'vext'
+      })
+    }));
+  }
+});
+```
+
+> `appRpcHandler.handleVext()` represents the target VextJS adapter shape. It is not available in `commflow@0.0.1`. The key rule is stable: `/rpc` path ownership, auth, middleware, OpenAPI, and hot reload remain in VextJS routes.
+
+If you only need an in-process VextJS client, mount just the client:
+
+```ts
+export default definePlugin({
+  name: 'commflow-rpc-client',
+  setup(app) {
+    app.extend('rpc', createCommflowRpcClient({
+      router: appRpc,
+      metadata: () => ({
+        source: 'order-service'
+      }),
+      resolver: staticResolver({
+        user: ['http://user-service:3000/rpc']
+      })
+    }));
+  }
+});
+```
+
+Generic Node, Express, Koa, and Fastify users follow the same rule: create a handler first, then let the host framework choose path, middleware, auth, and rate limiting.
+
+```ts
+const rpcHandler = createCommflowRpcHandler({
+  router: appRpc,
+  createContext: ({ request }) => ({
+    requestId: request.headers.get('x-request-id') ?? undefined
+  })
+});
+```
+
+Host route owns the RPC path; commflow owns the RPC handler.
+
+```ts
+const rpc = createCommflowRpcClient({
+  router: appRpc,
+  resolver: staticResolver({
+    user: ['http://user-service:3000/rpc'],
+    order: ['http://order-service:3000/rpc']
   })
 });
 ```
@@ -211,9 +258,9 @@ export class OrderService {
 Default guidance:
 
 - Use `/rpc` as the default path, and switch to `/internal/rpc` only when the entry must be isolated.
-- Reuse VextJS `app.services`, `request.user`, `x-request-id`, and `traceparent`.
+- Reuse VextJS `app.services`, `request.auth`, `request.requestId`, `x-request-id`, and `traceparent`.
 - Use the future `commflow` request core for outbound transport instead of reimplementing fetch orchestration in RPC.
-- Allow `server: false` or `client: false` when only one side is needed.
+- Create only the handler or only the client when one side is needed.
 
 ## Generic Client
 
@@ -297,7 +344,7 @@ RPC errors should be layered:
 
 | Error | Meaning |
 | --- | --- |
-| transport error | timeout, network, abort. |
+| transport error | timeout, network, aborted. |
 | protocol error | unknown procedure or invalid arguments. |
 | business error | service returned a business failure. |
 | contract error | type contract mismatch. |

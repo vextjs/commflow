@@ -3,13 +3,14 @@ import { defineConfig } from '@rspress/core';
 import { pluginSitemap } from '@rspress/plugin-sitemap';
 
 const englishNav = [
-  { text: 'Docs', link: '/user-manual' },
+  { text: 'User Guide', link: '/user-manual' },
+  { text: 'Current Version', link: '/quick-start' },
   {
     text: 'Project',
     items: [
       {
         text: 'GitHub',
-        link: 'https://github.com/vextjs/commflow'
+        link: 'https://github.com/devcodex-labs/commflow'
       },
       {
         text: 'npm',
@@ -20,13 +21,14 @@ const englishNav = [
 ];
 
 const chineseNav = [
-  { text: '文档', link: '/zh/user-manual' },
+  { text: '用户手册', link: '/zh/user-manual' },
+  { text: '当前版本', link: '/zh/quick-start' },
   {
     text: '项目',
     items: [
       {
         text: 'GitHub',
-        link: 'https://github.com/vextjs/commflow'
+        link: 'https://github.com/devcodex-labs/commflow'
       },
       {
         text: 'npm',
@@ -41,21 +43,21 @@ const englishSidebar = {
     {
       text: 'Get Started',
       items: [
-        { text: 'Start Here', link: '/user-manual' },
+        { text: 'User Guide', link: '/user-manual' },
         { text: 'Feature Overview', link: '/runtime-guides' }
       ]
     },
     {
-      text: 'Communication Features',
+      text: 'Communication',
       items: [
-        { text: 'Request Usage', link: '/request' },
-        { text: 'SSE Usage', link: '/sse' },
-        { text: 'RPC Usage', link: '/rpc' },
-        { text: 'Socket Usage', link: '/socket' }
+        { text: 'Request', link: '/request' },
+        { text: 'SSE', link: '/sse' },
+        { text: 'RPC', link: '/rpc' },
+        { text: 'Socket', link: '/socket' }
       ]
     },
     {
-      text: 'Configuration And Recovery',
+      text: 'Configuration & Reliability',
       items: [
         { text: 'Configuration', link: '/configuration' },
         { text: 'Errors And Retries', link: '/errors-and-retries' },
@@ -63,20 +65,23 @@ const englishSidebar = {
       ]
     },
     {
-      text: 'Integration',
+      text: 'VextJS',
       items: [
-        { text: 'VextJS Integration', link: '/vext-integration' }
+        { text: 'VextJS Adoption', link: '/vext-integration' }
       ]
     },
     {
-      text: 'Current Version And Reference',
+      text: 'Current Version 0.0.1',
       items: [
-        { text: 'Current Package Quick Check', link: '/quick-start' },
+        { text: 'Quick Start', link: '/quick-start' },
         { text: 'Manifest API Reference', link: '/manifest-api' },
-        { text: 'Transport Map', link: '/transports' },
-        { text: 'Request Preview', link: '/request-preview' },
-        { text: 'Documentation Index', link: '/doc-index' },
-        { text: 'Landing Page', link: '/' }
+        { text: 'Capability Status', link: '/transports' }
+      ]
+    },
+    {
+      text: 'Design Preview',
+      items: [
+        { text: 'Request Draft', link: '/request-preview' }
       ]
     }
   ]
@@ -87,21 +92,21 @@ const chineseSidebar = {
     {
       text: '开始使用',
       items: [
-        { text: '开始使用', link: '/zh/user-manual' },
+        { text: '用户手册', link: '/zh/user-manual' },
         { text: '功能总览', link: '/zh/runtime-guides' }
       ]
     },
     {
-      text: '通信功能',
+      text: '通信方式',
       items: [
-        { text: 'Request 使用', link: '/zh/request' },
-        { text: 'SSE 使用', link: '/zh/sse' },
-        { text: 'RPC 使用', link: '/zh/rpc' },
-        { text: 'Socket 使用', link: '/zh/socket' }
+        { text: 'Request', link: '/zh/request' },
+        { text: 'SSE', link: '/zh/sse' },
+        { text: 'RPC', link: '/zh/rpc' },
+        { text: 'Socket', link: '/zh/socket' }
       ]
     },
     {
-      text: '配置与恢复',
+      text: '配置与可靠性',
       items: [
         { text: '配置指南', link: '/zh/configuration' },
         { text: '错误与重试', link: '/zh/errors-and-retries' },
@@ -109,20 +114,23 @@ const chineseSidebar = {
       ]
     },
     {
-      text: '集成',
+      text: 'VextJS 接入',
       items: [
-        { text: 'VextJS 集成方向', link: '/zh/vext-integration' }
+        { text: '接入 commflow', link: '/zh/vext-integration' }
       ]
     },
     {
-      text: '当前版本与参考',
+      text: '当前版本 0.0.1',
       items: [
-        { text: '当前包快速验证', link: '/zh/quick-start' },
+        { text: '快速开始', link: '/zh/quick-start' },
         { text: 'Manifest API 参考', link: '/zh/manifest-api' },
-        { text: '通信能力地图', link: '/zh/transports' },
-        { text: 'Request 预览', link: '/zh/request-preview' },
-        { text: '文档地图', link: '/zh/doc-index' },
-        { text: '落地页', link: '/zh/' }
+        { text: '能力状态', link: '/zh/transports' }
+      ]
+    },
+    {
+      text: '设计预览',
+      items: [
+        { text: 'Request 草案', link: '/zh/request-preview' }
       ]
     }
   ]
@@ -138,7 +146,11 @@ export default defineConfig({
   icon: '/favicon.svg',
   logo: '/favicon.svg',
   logoText: 'commflow',
+  siteOrigin: 'https://devcodex-labs.github.io',
   globalStyles: path.join(__dirname, 'styles', 'commflow.css'),
+  globalUIComponents: [
+    path.join(__dirname, 'components', 'NavigationA11yPatch.tsx')
+  ],
   outDir: 'dist',
   locales: [
     {
@@ -157,13 +169,17 @@ export default defineConfig({
   ],
   plugins: [
     pluginSitemap({
-      siteUrl: 'https://vextjs.github.io/commflow'
+      siteUrl: 'https://devcodex-labs.github.io/commflow'
     })
   ],
   markdown: {
     link: {
-      checkDeadLinks: false
+      checkDeadLinks: true,
+      checkAnchors: true
     }
+  },
+  route: {
+    useTransitions: false
   },
   search: {
     codeBlocks: true
@@ -189,7 +205,7 @@ export default defineConfig({
       {
         icon: 'github',
         mode: 'link',
-        content: 'https://github.com/vextjs/commflow'
+        content: 'https://github.com/devcodex-labs/commflow'
       }
     ],
     footer: {

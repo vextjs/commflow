@@ -26,8 +26,10 @@
     "docs:dev": "npm --prefix website run dev --",
     "docs:build": "npm --prefix website run build",
     "docs:preview": "npm --prefix website run preview --",
+    "verify:docs": "npm run docs:install && npm run docs:build && node scripts/verify-docs.mjs",
+    "verify:package": "npm run typecheck && npm test && npm run pack:dry",
     "pack:dry": "npm pack --dry-run",
-    "prepublishOnly": "npm run typecheck && npm test && npm run pack:dry"
+    "prepublishOnly": "npm run verify:package"
   },
   "keywords": [
     "commflow",
@@ -46,12 +48,12 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vextjs/commflow.git"
+    "url": "git+https://github.com/devcodex-labs/commflow.git"
   },
   "bugs": {
-    "url": "https://github.com/vextjs/commflow/issues"
+    "url": "https://github.com/devcodex-labs/commflow/issues"
   },
-  "homepage": "https://github.com/vextjs/commflow#readme",
+  "homepage": "https://devcodex-labs.github.io/commflow/",
   "publishConfig": {
     "access": "public"
   },

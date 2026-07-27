@@ -2,32 +2,12 @@
 
 Framework-agnostic communication orchestration for Node.js request, SSE, RPC, and socket flows, designed with VextJS-first integration in mind.
 
-## Contents
+## Choose Your Path
 
-- [Documentation-first target](#documentation-first-target)
-- [Install](#install)
-- [Current package quick check](#current-package-quick-check)
-- [Documentation](#documentation)
-- [Current status](#current-status)
-- [Runtime boundary](#runtime-boundary)
-- [Troubleshooting](#troubleshooting)
-- [Development](#development)
+- **Use the published package:** follow the [Current Version Quick Start](https://devcodex-labs.github.io/commflow/quick-start.html) for APIs available in `commflow@0.0.1`.
+- **Explore the complete communication model:** open the [User Guide](https://devcodex-labs.github.io/commflow/user-manual.html) or [中文用户手册](https://devcodex-labs.github.io/commflow/zh/user-manual.html) for request, SSE, RPC, socket, configuration, reliability, and VextJS adoption.
 
-## Documentation-First Target
-
-`commflow` is documented as a complete user documentation site before runtime implementation. The docs cover every intended user-facing feature, and later implementation, tests, release notes, and VextJS integration should match that documentation.
-
-Start here:
-
-- Start here: [docs/en/user-manual.md](./docs/en/user-manual.md) / [docs/zh/user-manual.md](./docs/zh/user-manual.md)
-- Feature overview: [docs/en/runtime-guides.md](./docs/en/runtime-guides.md) / [docs/zh/runtime-guides.md](./docs/zh/runtime-guides.md)
-- Request usage: [docs/en/request.md](./docs/en/request.md) / [docs/zh/request.md](./docs/zh/request.md)
-- SSE usage: [docs/en/sse.md](./docs/en/sse.md) / [docs/zh/sse.md](./docs/zh/sse.md)
-- RPC usage: [docs/en/rpc.md](./docs/en/rpc.md) / [docs/zh/rpc.md](./docs/zh/rpc.md)
-- Socket usage: [docs/en/socket.md](./docs/en/socket.md) / [docs/zh/socket.md](./docs/zh/socket.md)
-- Configuration: [docs/en/configuration.md](./docs/en/configuration.md) / [docs/zh/configuration.md](./docs/zh/configuration.md)
-- Errors and retries: [docs/en/errors-and-retries.md](./docs/en/errors-and-retries.md) / [docs/zh/errors-and-retries.md](./docs/zh/errors-and-retries.md)
-- Documentation index: [docs/en/doc-index.md](./docs/en/doc-index.md) / [docs/zh/doc-index.md](./docs/zh/doc-index.md)
+The current npm release exposes the manifest API. The user guide documents the complete `commflow` contract separately so current availability and the full product model are never mixed.
 
 ## Install
 
@@ -35,7 +15,7 @@ Start here:
 npm install commflow
 ```
 
-## Current Package Quick Check
+## Current Version Quick Check
 
 The code below verifies the current published package only. It is not the final request / SSE / RPC / socket usage path.
 
@@ -106,25 +86,22 @@ Expected output:
 
 If you see this output, the package is installed correctly and the released manifest API is working.
 
-## Documentation
+## Complete User Guide
 
-- Full English docs source: [docs/en/index.md](./docs/en/index.md)
-- Full Chinese docs source: [docs/zh/index.md](./docs/zh/index.md)
-- Start here: [docs/en/user-manual.md](./docs/en/user-manual.md) / [docs/zh/user-manual.md](./docs/zh/user-manual.md)
-- Feature overview: [docs/en/runtime-guides.md](./docs/en/runtime-guides.md) / [docs/zh/runtime-guides.md](./docs/zh/runtime-guides.md)
-- Request usage: [docs/en/request.md](./docs/en/request.md) / [docs/zh/request.md](./docs/zh/request.md)
-- SSE usage: [docs/en/sse.md](./docs/en/sse.md) / [docs/zh/sse.md](./docs/zh/sse.md)
-- RPC usage: [docs/en/rpc.md](./docs/en/rpc.md) / [docs/zh/rpc.md](./docs/zh/rpc.md)
-- Socket usage: [docs/en/socket.md](./docs/en/socket.md) / [docs/zh/socket.md](./docs/zh/socket.md)
-- Configuration: [docs/en/configuration.md](./docs/en/configuration.md) / [docs/zh/configuration.md](./docs/zh/configuration.md)
-- Errors and retries: [docs/en/errors-and-retries.md](./docs/en/errors-and-retries.md) / [docs/zh/errors-and-retries.md](./docs/zh/errors-and-retries.md)
-- Documentation map: [docs/en/doc-index.md](./docs/en/doc-index.md) / [docs/zh/doc-index.md](./docs/zh/doc-index.md)
-- Manifest API reference: [docs/en/manifest-api.md](./docs/en/manifest-api.md) / [docs/zh/manifest-api.md](./docs/zh/manifest-api.md)
-- Troubleshooting: [docs/en/troubleshooting.md](./docs/en/troubleshooting.md) / [docs/zh/troubleshooting.md](./docs/zh/troubleshooting.md)
+- Documentation site: [devcodex-labs.github.io/commflow](https://devcodex-labs.github.io/commflow/)
+- User guide: [English](https://devcodex-labs.github.io/commflow/user-manual.html) / [中文](https://devcodex-labs.github.io/commflow/zh/user-manual.html)
+- Feature overview: [English](https://devcodex-labs.github.io/commflow/runtime-guides.html) / [中文](https://devcodex-labs.github.io/commflow/zh/runtime-guides.html)
+- Request: [English](https://devcodex-labs.github.io/commflow/request.html) / [中文](https://devcodex-labs.github.io/commflow/zh/request.html)
+- SSE: [English](https://devcodex-labs.github.io/commflow/sse.html) / [中文](https://devcodex-labs.github.io/commflow/zh/sse.html)
+- RPC: [English](https://devcodex-labs.github.io/commflow/rpc.html) / [中文](https://devcodex-labs.github.io/commflow/zh/rpc.html)
+- Socket: [English](https://devcodex-labs.github.io/commflow/socket.html) / [中文](https://devcodex-labs.github.io/commflow/zh/socket.html)
+- Configuration: [English](https://devcodex-labs.github.io/commflow/configuration.html) / [中文](https://devcodex-labs.github.io/commflow/zh/configuration.html)
+- Errors and retries: [English](https://devcodex-labs.github.io/commflow/errors-and-retries.html) / [中文](https://devcodex-labs.github.io/commflow/zh/errors-and-retries.html)
+- Documentation map: [English](https://devcodex-labs.github.io/commflow/doc-index.html) / [中文](https://devcodex-labs.github.io/commflow/zh/doc-index.html)
+- Manifest API reference: [English](https://devcodex-labs.github.io/commflow/manifest-api.html) / [中文](https://devcodex-labs.github.io/commflow/zh/manifest-api.html)
+- Troubleshooting: [English](https://devcodex-labs.github.io/commflow/troubleshooting.html) / [中文](https://devcodex-labs.github.io/commflow/zh/troubleshooting.html)
 
-The documentation site is one complete user documentation site split by feature. It covers request, SSE, RPC, socket, VextJS integration, configuration, errors, and troubleshooting. The current npm package still only ships the manifest API until runtime implementation, tests, and release notes exist.
-
-The npm package currently ships `README.md`, `dist`, and `LICENSE`. The complete documentation source is in the GitHub repository under `docs/`.
+The guide is split by user task rather than project internals. Current release details live under **Current Version 0.0.1**; unsettled API sketches live under **Design Preview**.
 
 ## Current Status
 
@@ -135,23 +112,12 @@ The npm package currently ships `README.md`, `dist`, and `LICENSE`. The complete
 - Package runtime: Node.js `>=20.0.0`
 - Documentation site build runtime: Node.js `>=20.19.0 || >=22.12.0`
 - Current released API: `COMMFLOW_CHANNELS`, `createCommflowManifest()`, and related manifest types
-- Preview only: request timeout, retry, proxy, hooks, VextJS replacement path
+- Complete user contract: request, SSE, RPC, socket, shared configuration, reliability, and VextJS adoption
+- Design preview: unsettled request API sketches that are not production imports
 
 ## Troubleshooting
 
 - There is no request client export in `commflow@0.0.1`; this is expected.
 - No runtime configuration is required yet because runtime clients have not shipped.
 - If ESM import fails, use a `.mjs` file or set `"type": "module"` in your application package.
-- If you maintain the docs site, use Node.js `>=20.19.0 || >=22.12.0`; package users only need Node.js `>=20.0.0`.
-
-## Development
-
-```bash
-npm install
-npm run docs:install
-npm run typecheck
-npm test
-npm run docs:build
-```
-
-The documentation site lives in [website](./website) and reads content from [docs](./docs).
+- Package users only need Node.js `>=20.0.0`.

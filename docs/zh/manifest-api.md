@@ -2,15 +2,6 @@
 
 `commflow@0.0.1` 当前暴露的是 manifest API。manifest 用来描述计划中的通信能力边界，但它还不是 request、SSE、RPC 或 socket 的运行时 client。
 
-## 目录导航
-
-- [导入](#导入)
-- [导出项](#导出项)
-- [Manifest 字段](#manifest-字段)
-- [Channel descriptor 字段](#channel-descriptor-字段)
-- [当前 descriptor 值](#当前-descriptor-值)
-- [这个 API 不做什么](#这个-api-不做什么)
-
 ## 导入
 
 ```ts

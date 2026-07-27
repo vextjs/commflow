@@ -1,19 +1,6 @@
-# Request 使用
+# Request
 
-> 本页是 request 功能的用户使用章节。它描述开发完成后用户怎样创建 request client、发起请求、配置 target、覆盖单次调用、注入上下文、使用 hook、处理错误。当前 `commflow@0.0.1` 尚未发布 request runtime。
-
-## 目录导航
-
-- [适用场景](#适用场景)
-- [创建 client](#创建-client)
-- [发送 GET 请求](#发送-get-请求)
-- [发送 POST 请求](#发送-post-请求)
-- [使用 target 管理多个服务](#使用-target-管理多个服务)
-- [单次调用覆盖配置](#单次调用覆盖配置)
-- [注入请求上下文](#注入请求上下文)
-- [使用生命周期 hook](#使用生命周期-hook)
-- [错误处理](#错误处理)
-- [与 VextJS 的关系](#与-vextjs-的关系)
+> 完整功能契约：使用 request client 发起一次性调用、配置 target、覆盖单次选项、注入上下文、使用 hook 并处理错误。当前可运行导出见 [当前版本快速开始](./quick-start.md)。
 
 ## 适用场景
 
@@ -47,7 +34,7 @@ const request = createCommflowRequestClient({
 | --- | --- |
 | `baseURL` | 所有相对路径请求的默认服务地址。 |
 | `timeout` | 单次请求最长等待时间。 |
-| `retry` | 可重试失败的重试次数或策略。 |
+| `retry` | 可重试失败的额外尝试次数，v1 使用数字。 |
 | `headers` | 默认请求头。 |
 
 ## 发送 GET 请求
@@ -75,7 +62,18 @@ const response = await request.post('/orders', {
 const order = await response.json();
 ```
 
-POST、PUT、PATCH、DELETE 这类写操作默认不应随意重试。若业务提供 idempotency key，再启用更积极的 retry。
+POST、PATCH 这类写操作默认不应随意重试。PUT、DELETE 虽然通常具备幂等语义，也应结合业务 idempotency key 和服务端保障再启用更积极的 retry。
+
+## Body、query 与 Content-Type
+
+request helper 的默认规则：
+
+| 输入 | 目标行为 |
+| --- | --- |
+| `request.get('/users?active=1')` | query 留在 URL 字符串或 `URLSearchParams`，v1 不新增专属 `query` 字段。 |
+| `request.post('/orders', plainObject)` | plain object 默认序列化为 JSON，并在未显式设置时使用 `content-type: application/json`。 |
+| `request.post('/upload', formData)` | `FormData`、`Blob`、`ArrayBuffer`、`ReadableStream` 等 `BodyInit` 原样交给 fetch，不自动改 Content-Type。 |
+| 显式 `headers['content-type']` | 用户设置优先，commflow 不覆盖。 |
 
 ## 使用 target 管理多个服务
 
@@ -121,6 +119,24 @@ await request.post('/orders', order, {
 | 单次调用配置 | 最高 |
 | target 配置 | 中等 |
 | client 默认配置 | 最低 |
+
+`timeout` 未设置时不添加 commflow 层超时；`retry` 未设置时为 `0`；`requestIdHeader` 默认使用 `x-request-id`。
+
+## 取消与 signal
+
+```ts
+const controller = new AbortController();
+
+const responsePromise = request.get('/jobs/42', {
+  timeout: 3000,
+  signal: controller.signal
+});
+
+controller.abort();
+await responsePromise;
+```
+
+当用户传入 `signal` 且同时设置 `timeout` 时，commflow 会把两者合并；任意一侧先触发都会取消请求，并抛出 `kind: 'aborted'` 或 `kind: 'timeout'` 的结构化错误。
 
 ## 注入请求上下文
 
@@ -185,4 +201,4 @@ try {
 
 ## 与 VextJS 的关系
 
-VextJS 替换路径会优先从 request 能力切入：`app.fetch` 里的 timeout、retry、proxy、request context 和 hook 行为应逐步迁移到 `commflow` request core。详见 [VextJS 集成方向](./vext-integration.md)。
+VextJS 接入优先从 request 能力切入：迁移时必须保留 `app.fetch` 的 timeout、retry、proxy、request context 和 hook 行为。详见 [接入 VextJS](./vext-integration.md)。

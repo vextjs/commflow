@@ -1,16 +1,6 @@
-# Request 预览
+# Request 设计草案
 
-> Preview / Unreleased：本页描述计划中的 request runtime 方向，不是已发布 API 参考。
-
-## 目录导航
-
-- [目标](#目标)
-- [现在可以做什么](#现在可以做什么)
-- [现在不要导入什么](#现在不要导入什么)
-- [计划能力](#计划能力)
-- [Hook 语义](#hook-语义)
-- [本页刻意不承诺什么](#本页刻意不承诺什么)
-- [何时升级为正式指南](#何时升级为正式指南)
+> Design Preview / Unreleased：本页只记录尚未进入完整用户契约的 request 设计选择，不是生产导入说明。
 
 ## 目标
 
@@ -23,7 +13,7 @@ request runtime 是 `commflow` 计划落地的第一个真实运行时模块。�
 - 安装 `commflow`
 - 阅读已发布的 [Manifest API](./manifest-api.md)
 - 查看 `request` descriptor
-- 在 runtime 代码存在前，用本页理解计划方向
+- 比较尚未稳定的 request 设计选择
 
 ## 现在不要导入什么
 
@@ -55,8 +45,8 @@ request runtime 是 `commflow` 计划落地的第一个真实运行时模块。�
 - 从 VextJS `app.fetch` 迁移的步骤
 - timeout、retry、proxy 或 hook 行为的生产可用支持
 
-这些细节必须等实现、测试和 release notes 真实存在后再写入正式文档。
+这些细节只有在 [当前版本快速开始](./quick-start.md) 和 release notes 明确列为已发布后，才能作为生产导入依据。
 
-## 何时升级为正式指南
+## 如何判断已经可用
 
-当某个版本发布真实 request runtime，并且可执行示例验证了 import path、options、返回结构与失败行为后，本页才可以升级为正式使用指南。
+以当前版本文档为准：只有当 import path、options、返回结构与失败行为进入 [当前版本快速开始](./quick-start.md) 或对应版本 API 参考时，才能在应用中使用。完整任务说明始终以 [Request](./request.md) 为准。

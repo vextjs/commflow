@@ -1,17 +1,6 @@
-# commflow 快速上手
+# 当前版本快速开始
 
 如果你第一次使用 `commflow`，请从本页开始。本页只展示 `commflow@0.0.1` 已经存在并可运行的 API。
-
-## 目录导航
-
-- [安装](#安装)
-- [运行时要求](#运行时要求)
-- [读取 manifest](#读取-manifest)
-- [运行示例](#运行示例)
-- [预期输出](#预期输出)
-- [输出含义](#输出含义)
-- [当前还不包含什么](#当前还不包含什么)
-- [下一步](#下一步)
 
 ## 安装
 
@@ -115,4 +104,4 @@ manifest 描述的是项目方向，不是已经发布的 runtime client：
 - 阅读 [通信能力地图](./transports.md) 理解长期 channel 模型。
 - 阅读 [Request 预览](./request-preview.md) 了解计划中的 request 能力。
 - 如果导入或版本检查失败，阅读 [FAQ 与排错](./troubleshooting.md)。
-- 阅读 [VextJS 集成方向](./vext-integration.md) 了解首个目标消费者。
+- 阅读 [接入 VextJS](./vext-integration.md) 了解能力映射、接入阶段和兼容检查。

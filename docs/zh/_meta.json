@@ -2,7 +2,7 @@
   {
     "type": "file",
     "name": "index",
-    "label": "首页"
+    "label": "落地页"
   },
   {
     "type": "section-header",
@@ -11,7 +11,7 @@
   {
     "type": "file",
     "name": "user-manual",
-    "label": "开始使用"
+    "label": "用户手册"
   },
   {
     "type": "file",
@@ -20,31 +20,31 @@
   },
   {
     "type": "section-header",
-    "label": "通信功能"
+    "label": "通信方式"
   },
   {
     "type": "file",
     "name": "request",
-    "label": "Request 使用"
+    "label": "Request"
   },
   {
     "type": "file",
     "name": "sse",
-    "label": "SSE 使用"
+    "label": "SSE"
   },
   {
     "type": "file",
     "name": "rpc",
-    "label": "RPC 使用"
+    "label": "RPC"
   },
   {
     "type": "file",
     "name": "socket",
-    "label": "Socket 使用"
+    "label": "Socket"
   },
   {
     "type": "section-header",
-    "label": "配置与恢复"
+    "label": "配置与可靠性"
   },
   {
     "type": "file",
@@ -63,36 +63,40 @@
   },
   {
     "type": "section-header",
-    "label": "集成"
+    "label": "VextJS 接入"
   },
   {
     "type": "file",
     "name": "vext-integration",
-    "label": "VextJS 集成方向"
+    "label": "接入 commflow"
   },
   {
     "type": "section-header",
-    "label": "当前版本与参考"
+    "label": "当前版本 0.0.1"
   },
   {
     "type": "file",
     "name": "quick-start",
-    "label": "当前包快速验证"
+    "label": "快速开始"
   },
   {
     "type": "file",
     "name": "manifest-api",
-    "label": "Manifest API"
+    "label": "Manifest API 参考"
   },
   {
     "type": "file",
     "name": "transports",
-    "label": "通信能力地图"
+    "label": "能力状态"
+  },
+  {
+    "type": "section-header",
+    "label": "设计预览"
   },
   {
     "type": "file",
     "name": "request-preview",
-    "label": "Request 预览"
+    "label": "Request 草案"
   },
   {
     "type": "divider"

@@ -1,24 +1,14 @@
-# Transport Map
+# Capability Status
 
-`commflow` is designed around four communication families. The current package exposes them as manifest data, and future releases will turn them into runtime modules.
-
-## Contents
-
-- [How to read this map](#how-to-read-this-map)
-- [Current vs planned](#current-vs-planned)
-- [Request](#request)
-- [SSE](#sse)
-- [RPC](#rpc)
-- [Socket](#socket)
-- [Current release boundary](#current-release-boundary)
+This page compares exports in `commflow@0.0.1` with the four communication families in the complete user guide, so you can tell which code runs today.
 
 ## How To Read This Map
 
 Use this page to understand the product direction, not as a list of runtime APIs already available in `commflow@0.0.1`.
 
-## Current Vs Planned
+## Current Vs Complete Contract
 
-| Family | Current `0.0.1` state | Planned runtime direction | Use it today? |
+| Family | Current `0.0.1` state | Complete contract | Use it today? |
 | --- | --- | --- | --- |
 | `request` | Manifest metadata only | One-shot request/response orchestration with timeout, retry, trace, proxy, and hooks | Use metadata only. Do not import a request client yet. |
 | `sse` | Manifest metadata only | Server-to-client event streams | Use metadata only. Runtime support is not released. |
@@ -29,7 +19,7 @@ If you need field-level details for the metadata itself, read [Manifest API](./m
 
 ## Request
 
-`request` is the first planned runtime path. It targets one-shot request/response flows and is expected to cover:
+The complete request contract targets one-shot request/response flows and covers:
 
 - timeout control
 - retry policy
@@ -39,16 +29,16 @@ If you need field-level details for the metadata itself, read [Manifest API](./m
 
 ## SSE
 
-`sse` is the planned server-to-client streaming family for one-way delivery. It is useful when a service needs to push ordered events without a bidirectional socket.
+`sse` provides server-to-client one-way delivery. It is useful when a service needs to push ordered events without a bidirectional socket.
 
 ## RPC
 
-`rpc` is the planned procedure-style communication family. It is expected to focus on typed contracts and transport adapters.
+`rpc` provides procedure-style communication focused on typed contracts and transport adapters.
 
 ## Socket
 
-`socket` is the planned long-lived duplex messaging family. It is intended for event-driven coordination, session-aware messages, and realtime flows.
+`socket` provides long-lived duplex messaging for event-driven coordination, session-aware messages, and realtime flows.
 
 ## Current Release Boundary
 
-`commflow@0.0.1` only exposes channel metadata. Runtime clients for these families will arrive in later releases.
+`commflow@0.0.1` only exposes channel metadata. Run current code from [Current Version Quick Start](./quick-start.md); read [Request](./request.md), [SSE](./sse.md), [RPC](./rpc.md), and [Socket](./socket.md) for the complete workflows.

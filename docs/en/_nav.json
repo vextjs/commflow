@@ -1,11 +1,25 @@
 [
   {
-    "text": "Start",
+    "text": "User Guide",
     "link": "/user-manual",
-    "activeMatch": "^/(user-manual|runtime-guides|request|sse|rpc|socket|configuration|errors-and-retries|vext-integration|troubleshooting|quick-start|manifest-api|transports|request-preview|doc-index)"
+    "activeMatch": "^/(user-manual|runtime-guides|request|sse|rpc|socket|configuration|errors-and-retries|vext-integration|troubleshooting|request-preview|doc-index)"
   },
   {
-    "text": "GitHub",
-    "link": "https://github.com/vextjs/commflow"
+    "text": "Current Version",
+    "link": "/quick-start",
+    "activeMatch": "^/(quick-start|manifest-api|transports)"
+  },
+  {
+    "text": "Project",
+    "items": [
+      {
+        "text": "GitHub",
+        "link": "https://github.com/devcodex-labs/commflow"
+      },
+      {
+        "text": "npm",
+        "link": "https://www.npmjs.com/package/commflow"
+      }
+    ]
   }
 ]

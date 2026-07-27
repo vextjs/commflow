@@ -1,18 +1,6 @@
-# Socket Usage
+# Socket
 
-> This page is the user-facing usage chapter for socket. It describes how users should establish long-lived connections, send messages, listen to events, heartbeat, reconnect, handle errors, and close after runtime implementation. `commflow@0.0.1` does not ship socket runtime yet.
-
-## Contents
-
-- [When To Use It](#when-to-use-it)
-- [Create A Socket Client](#create-a-socket-client)
-- [Connect And Close](#connect-and-close)
-- [Send Messages](#send-messages)
-- [Listen To Events](#listen-to-events)
-- [Heartbeat And Reconnect](#heartbeat-and-reconnect)
-- [Auth And Session](#auth-and-session)
-- [Cleanup](#cleanup)
-- [Error Handling](#error-handling)
+> Complete contract: establish bidirectional long-lived connections and handle messages, events, heartbeat, reconnect, authentication, errors, and closing. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
 
 ## When To Use It
 
@@ -79,6 +67,15 @@ Recommended message shape:
 | `payload` | Business data. |
 | `requestId` | Optional correlation or diagnostics id. |
 
+Ordering and backpressure:
+
+| Scenario | Target behavior |
+| --- | --- |
+| Send before open | Queue the message by default, or fail immediately by user config. |
+| Send during reconnect | Preserve order and flush after reconnect. |
+| Server or browser buffer is too high | Expose `drain` or backpressure state to avoid unbounded memory growth. |
+| User manually closes | Clear the queue and do not resend. |
+
 ## Listen To Events
 
 ```ts
@@ -99,6 +96,20 @@ Listeners must be releasable to avoid leaks after page switches, service shutdow
 | Short network break | Reconnect by policy. |
 | Server closed connection | Check close reason before reconnecting. |
 | User closed connection | Do not reconnect automatically. |
+
+Resubscribe:
+
+```ts
+const socket = createCommflowSocketClient({
+  url: 'wss://socket.example.com',
+  reconnect: { attempts: 5, delay: 1000 },
+  resubscribeOnReconnect: true
+});
+
+await socket.subscribe('room-a');
+```
+
+Whether reconnect automatically resubscribes must be configurable. By default, do not replay business messages that can cause side effects; only restore subscriptions, presence, or read-only state sync when it is safe.
 
 ## Auth And Session
 

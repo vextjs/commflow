@@ -1,24 +1,16 @@
 # Feature Overview
 
-> This page is the feature map for the `commflow` user documentation site. It helps users choose request, SSE, RPC, or socket by communication scenario and then enter the complete usage chapter. `commflow@0.0.1` does not ship runtime clients yet.
-
-## Contents
-
-- [Feature Matrix](#feature-matrix)
-- [Choose By Scenario](#choose-by-scenario)
-- [Shared Capabilities](#shared-capabilities)
-- [Chapter Entry Points](#chapter-entry-points)
-- [Current Version Boundary](#current-version-boundary)
+> Choose request, SSE, RPC, or socket by the communication task you need to complete. Runnable APIs in the current npm package are listed separately in [Current Version Quick Start](./quick-start.md).
 
 ## Feature Matrix
 
 | Feature | Communication model | User entry | Main capabilities |
 | --- | --- | --- | --- |
-| request | one-shot request/response | [Request Usage](./request.md) | HTTP calls, timeout, retry, targets, headers, context, hooks. |
-| SSE | server-to-client event stream | [SSE Usage](./sse.md) | Subscribe, handle messages, reconnect, close, cleanup. |
-| RPC | procedure call | [RPC Usage](./rpc.md) | Procedure calls, arguments, returns, targets, typed contract extension. |
-| socket | long-lived bidirectional messages | [Socket Usage](./socket.md) | connect, send, on, heartbeat, reconnect, close. |
-| VextJS adapter | framework integration | [VextJS Integration](./vext-integration.md) | Replace `app.fetch` while keeping the core framework-agnostic. |
+| request | one-shot request/response | [Request](./request.md) | HTTP calls, timeout, numeric retry, targets, headers, context, hooks. |
+| SSE | server-to-client event stream | [SSE](./sse.md) | Subscribe, handle messages, reconnect, close, cleanup. |
+| RPC | procedure call | [RPC](./rpc.md) | Procedure calls, arguments, returns, resolver, metadata, typed contracts. |
+| socket | long-lived bidirectional messages | [Socket](./socket.md) | connect, send, on, heartbeat, reconnect, backpressure, close. |
+| VextJS adapter | framework integration | [VextJS Adoption](./vext-integration.md) | Compare `app.fetch` behavior and verify a compatible migration. |
 
 ## Choose By Scenario
 
@@ -30,30 +22,38 @@
 | Chat, rooms, realtime collaboration | socket | Needs bidirectional long-lived events. |
 | Replace VextJS fetch orchestration | request + VextJS adapter | request is the first shared communication core. |
 
-## Shared Capabilities
+## Shared Capability Truth Matrix
 
-These capabilities should stay consistent across request, SSE, RPC, and socket where possible:
+| Capability | request | SSE | RPC | socket | User meaning |
+| --- | --- | --- | --- | --- | --- |
+| Service address | `baseURL` / `target` | `baseURL` + topic/path | `resolver` / endpoint | `url` | Names differ, but every transport must locate a service. |
+| timeout | Per-request timeout | connect or first-message timeout | Per-procedure timeout | connect/heartbeat timeout | SSE/socket do not treat the whole connection as one request timeout. |
+| retry / reconnect | numeric `retry` + `retryDelay` | `reconnect` policy | retry by procedure kind | `reconnect` policy | request/RPC retry calls; SSE/socket reconnect connections. |
+| headers / auth | HTTP headers | headers or token provider | metadata / headers | auth provider | Long-lived auth needs refresh and reconnect handling. |
+| context / metadata | `contextProvider` | subscription metadata, Last-Event-ID | per-call metadata | connection metadata | requestId/trace are propagated, not invented by the core. |
+| hooks / events | `beforeRequest` hooks and observers | open/message/error/reconnect/close | invoke/stream/error hooks | connect/message/drain/reconnect/close | Lifecycle events remain protocol-specific. |
+| structured error | `timeout/network/aborted/config/hook` | connection, parse, reconnect exhausted | transport/protocol/business/contract | network, auth, protocol, manual close | Error kinds must guide retry, reconnect, or stop behavior. |
 
-| Capability | User value | Details |
-| --- | --- | --- |
-| timeout | Control wait time for calls or connections | [Configuration](./configuration.md) |
-| retry / reconnect | Recover from short failures and network breaks | [Errors And Retries](./errors-and-retries.md) |
-| target | Named entry for multiple backend services | [Configuration](./configuration.md) |
-| context | Propagate requestId, tenant, trace metadata | [Configuration](./configuration.md) |
-| hooks | Logs, traces, header injection, diagnostics | [Configuration](./configuration.md) |
-| structured error | Distinguish HTTP, timeout, network, abort, hook failure | [Errors And Retries](./errors-and-retries.md) |
+## Transport Scenario Coverage Matrix
+
+| Transport | Trigger | Execute | State | Failure | Recovery | Observe |
+| --- | --- | --- | --- | --- | --- | --- |
+| request | call method/path | return `Response` or throw structured error | pending / fulfilled / failed / aborted | HTTP failure, timeout, network, config, hook | idempotent retry or business fallback | hooks, duration, requestId |
+| SSE | subscribe topic/path | continuously consume events | connecting / open / reconnecting / closed / failed | disconnect, 401, parse failure, reconnect exhausted | Last-Event-ID + reconnect | open/message/error/reconnect/close |
+| RPC | call procedure | return result or stream chunk | pending / streaming / fulfilled / failed / cancelled | transport, protocol, business, contract | cautious query retry; streams do not replay by default | procedure, metadata, retry, duration |
+| socket | explicit connect | send/on bidirectional messages | connecting / open / reconnecting / closing / closed | network, auth, protocol, backpressure, ordering | reconnect, resubscribe, queue handling | connect/message/drain/reconnect/close |
 
 ## Chapter Entry Points
 
-1. Start here: [commflow Start Here](./user-manual.md)
-2. HTTP calls: [Request Usage](./request.md)
-3. Server events: [SSE Usage](./sse.md)
-4. Procedure calls: [RPC Usage](./rpc.md)
-5. Long-lived messages: [Socket Usage](./socket.md)
+1. Guide entry: [commflow User Guide](./user-manual.md)
+2. HTTP calls: [Request](./request.md)
+3. Server events: [SSE](./sse.md)
+4. Procedure calls: [RPC](./rpc.md)
+5. Long-lived messages: [Socket](./socket.md)
 6. Configuration: [Configuration](./configuration.md)
 7. Error recovery: [Errors And Retries](./errors-and-retries.md)
-8. VextJS: [VextJS Integration](./vext-integration.md)
+8. VextJS: [VextJS Adoption](./vext-integration.md)
 
 ## Current Version Boundary
 
-`commflow@0.0.1` currently only executes the manifest API. Complete feature pages are documentation-first user documentation targets, not released runtime claims. Current package verification lives in [Current Package Quick Check](./quick-start.md), and released fields live in [Manifest API](./manifest-api.md).
+`commflow@0.0.1` currently only provides the manifest API. Run the current release with [Current Version Quick Start](./quick-start.md), and look up exports in [Manifest API](./manifest-api.md).

@@ -1,17 +1,6 @@
-# SSE Usage
+# SSE
 
-> This page is the user-facing usage chapter for SSE. It describes how users should subscribe to server event streams, handle messages, reconnect, handle errors, and close streams after runtime implementation. `commflow@0.0.1` does not ship SSE runtime yet.
-
-## Contents
-
-- [When To Use It](#when-to-use-it)
-- [Create An SSE Client](#create-an-sse-client)
-- [Subscribe To Events](#subscribe-to-events)
-- [Handle Event Types](#handle-event-types)
-- [Reconnect Policy](#reconnect-policy)
-- [Close And Cleanup](#close-and-cleanup)
-- [Error Handling](#error-handling)
-- [When Not To Use SSE](#when-not-to-use-sse)
+> Complete contract: subscribe to server event streams and handle event types, reconnect, errors, closing, and cleanup. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
 
 ## When To Use It
 
@@ -32,7 +21,7 @@ import { createCommflowSseClient } from 'commflow';
 
 const sse = createCommflowSseClient({
   baseURL: 'https://events.example.com',
-  retry: {
+  reconnect: {
     attempts: 5,
     delay: 1000
   }
@@ -42,8 +31,8 @@ const sse = createCommflowSseClient({
 | Option | User meaning |
 | --- | --- |
 | `baseURL` | Event service URL. |
-| `retry.attempts` | Maximum reconnect attempts after disconnect. |
-| `retry.delay` | Base reconnect delay. |
+| `reconnect.attempts` | Maximum reconnect attempts after disconnect. |
+| `reconnect.delay` | Base reconnect delay. |
 
 ## Subscribe To Events
 
@@ -78,6 +67,27 @@ const stream = sse.subscribe('/jobs/42/events', {
 
 Prefer structured event types instead of treating every event as an untyped string.
 
+## Auth And Last-Event-ID
+
+```ts
+const stream = sse.subscribe('/jobs/42/events', {
+  headers: {
+    authorization: `Bearer ${token}`
+  },
+  lastEventId: resumeFromLastSeenId(),
+  onMessage(event) {
+    rememberLastSeenId(event.id);
+  }
+});
+```
+
+| Field | Target behavior |
+| --- | --- |
+| `headers` | Send auth, tenant, or trace headers when connecting. |
+| `lastEventId` | Resume from the last consumed event after disconnect. |
+| `event.id` | Store it in business state or at least the current session. |
+| `onMessage` | Message handling failure should enter an observable error path. |
+
 ## Reconnect Policy
 
 An SSE disconnect is not always business failure; it may be a short network interruption.
@@ -88,6 +98,16 @@ An SSE disconnect is not always business failure; it may be a short network inte
 | Auth expiry | Surface to business code, refresh token, then resubscribe. |
 | Non-recoverable server error | Stop reconnecting and notify the user. |
 | Page or task ended | Close manually and do not reconnect. |
+
+State model:
+
+| State | Meaning |
+| --- | --- |
+| `connecting` | Establishing the HTTP event stream. |
+| `open` | Connected and receiving events. |
+| `reconnecting` | Waiting for the next connection after a non-manual close. |
+| `closed` | User closed it or the task ended. |
+| `failed` | Reconnect exhausted or a non-recoverable error occurred. |
 
 ## Close And Cleanup
 
@@ -117,4 +137,4 @@ See [Errors And Retries](./errors-and-retries.md) for the broader error model.
 
 ## When Not To Use SSE
 
-If users need continuous client-to-server messages, rooms, binary data, or strongly interactive realtime channels, use [Socket Usage](./socket.md) instead of emulating a duplex protocol with SSE.
+If you need continuous client-to-server messages, rooms, binary data, or strongly interactive realtime channels, use [Socket](./socket.md) instead of emulating a duplex protocol with SSE.

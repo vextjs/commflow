@@ -1,17 +1,6 @@
-# SSE 使用
+# SSE
 
-> 本页是 SSE 功能的用户使用章节。它描述开发完成后用户怎样订阅服务端事件流、处理消息、重连、错误和关闭。当前 `commflow@0.0.1` 尚未发布 SSE runtime。
-
-## 目录导航
-
-- [适用场景](#适用场景)
-- [创建 SSE client](#创建-sse-client)
-- [订阅事件](#订阅事件)
-- [处理事件类型](#处理事件类型)
-- [重连策略](#重连策略)
-- [关闭与资源释放](#关闭与资源释放)
-- [错误处理](#错误处理)
-- [不适合 SSE 的场景](#不适合-sse-的场景)
+> 完整功能契约：订阅服务端事件流，处理消息类型、重连、错误、关闭和资源释放。当前可运行导出见 [当前版本快速开始](./quick-start.md)。
 
 ## 适用场景
 
@@ -32,7 +21,7 @@ import { createCommflowSseClient } from 'commflow';
 
 const sse = createCommflowSseClient({
   baseURL: 'https://events.example.com',
-  retry: {
+  reconnect: {
     attempts: 5,
     delay: 1000
   }
@@ -42,8 +31,8 @@ const sse = createCommflowSseClient({
 | 配置 | 用户含义 |
 | --- | --- |
 | `baseURL` | 事件服务地址。 |
-| `retry.attempts` | 断线后最多重连次数。 |
-| `retry.delay` | 重连基础延迟。 |
+| `reconnect.attempts` | 断线后最多重连次数。 |
+| `reconnect.delay` | 重连基础延迟。 |
 
 ## 订阅事件
 
@@ -78,6 +67,27 @@ const stream = sse.subscribe('/jobs/42/events', {
 
 推荐按事件类型分支处理，不要把所有消息都塞进一个无结构字符串。
 
+## 鉴权与 Last-Event-ID
+
+```ts
+const stream = sse.subscribe('/jobs/42/events', {
+  headers: {
+    authorization: `Bearer ${token}`
+  },
+  lastEventId: resumeFromLastSeenId(),
+  onMessage(event) {
+    rememberLastSeenId(event.id);
+  }
+});
+```
+
+| 字段 | 目标行为 |
+| --- | --- |
+| `headers` | 建连时发送鉴权、tenant 或 trace headers。 |
+| `lastEventId` | 断线恢复时从最后消费的事件继续。 |
+| `event.id` | 用户应在业务侧持久化或至少保存在当前会话中。 |
+| `onMessage` | 消息处理失败不应悄悄吞掉，应进入可观测错误路径。 |
+
 ## 重连策略
 
 SSE 断线不一定是业务失败，可能只是网络抖动。建议：
@@ -88,6 +98,16 @@ SSE 断线不一定是业务失败，可能只是网络抖动。建议：
 | 鉴权过期 | 暴露给业务，刷新 token 后重新订阅。 |
 | 服务端返回不可恢复错误 | 停止重连并提示用户。 |
 | 页面或任务结束 | 主动关闭，不再重连。 |
+
+状态模型：
+
+| 状态 | 含义 |
+| --- | --- |
+| `connecting` | 正在建立 HTTP 事件流。 |
+| `open` | 已连接并可接收事件。 |
+| `reconnecting` | 非主动关闭后等待下一次连接。 |
+| `closed` | 用户主动关闭或任务结束。 |
+| `failed` | 重连耗尽或遇到不可恢复错误。 |
 
 ## 关闭与资源释放
 
@@ -117,4 +137,4 @@ SSE 错误需要区分：
 
 ## 不适合 SSE 的场景
 
-如果用户需要客户端持续发送消息、房间广播、二进制数据或强交互实时通道，应使用 [Socket 使用](./socket.md)，不要用 SSE 模拟双向协议。
+如果需要客户端持续发送消息、房间广播、二进制数据或强交互实时通道，应使用 [Socket](./socket.md)，不要用 SSE 模拟双向协议。

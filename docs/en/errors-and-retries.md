@@ -1,28 +1,19 @@
 # Errors And Retries
 
-> This page describes the target error model after runtime implementation. `commflow@0.0.1` does not ship request, SSE, RPC, or socket runtime clients yet, so these error types are not released API.
+> Complete contract: distinguish HTTP responses, timeout, network, aborted, and secondary hook failures, then choose a recovery strategy for each class. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
 
-## Contents
+## How To Use This Page
 
-- [Page Role](#page-role)
-- [Result Categories](#result-categories)
-- [Request Error Handling](#request-error-handling)
-- [Retry Policy](#retry-policy)
-- [Hook Secondary Failure](#hook-secondary-failure)
-- [Troubleshooting Entry Points](#troubleshooting-entry-points)
-
-## Page Role
-
-This page is the errors and recovery chapter of the complete user documentation site. It explains errors, retries, and recovery. Installation, import, Node version, or “why is there no runtime export” questions live in [Troubleshooting](./troubleshooting.md).
+First determine whether a call received a valid response, then choose retry, fallback, or business-level handling. For installation, imports, Node versions, or current exports, read [Troubleshooting](./troubleshooting.md).
 
 ## Result Categories
 
-The target error model should make three outcomes easy to distinguish:
+The error model distinguishes three outcomes:
 
 | Type | Default behavior | User action |
 | --- | --- | --- |
 | HTTP 4xx/5xx | request returns `Response` by default | Check `response.ok` or a failure helper. |
-| timeout / network / abort | throws a structured error | Use `error.kind` for retry, alerting, or fallback. |
+| timeout / network / aborted | throws a structured error | Use `error.kind` for retry, alerting, or fallback. |
 | secondary hook failure | does not replace the main result | Record diagnostics. |
 
 This avoids a common confusion: HTTP 500 is not necessarily a transport error; it is still an HTTP response from the server.
@@ -51,7 +42,7 @@ Target error kinds:
 | --- | --- | --- |
 | `timeout` | One call exceeded `timeout` | Retry, alert, or fallback. |
 | `network` | DNS, connection, TLS, or socket failure | Retry and record upstream address. |
-| `abort` | User or host cancelled the request | Usually do not retry. |
+| `aborted` | User or host cancelled the request | Usually do not retry. |
 | `config` | Missing or invalid configuration | Fix configuration; do not auto-retry. |
 | `hook` | Blocking hook failed | Fix the hook and keep the original cause chain. |
 
@@ -71,13 +62,12 @@ Minimum target configuration:
 
 ```ts
 const request = createCommflowRequestClient({
-  retry: {
-    attempts: 2,
-    delay: 200,
-    backoff: 'exponential'
-  }
+  retry: 2,
+  retryDelay: (attempt) => attempt * 200
 });
 ```
+
+`retry` is the number of extra attempts. `retryDelay` is the wait before the next attempt. SSE and socket use `reconnect`, not the request `retry` field.
 
 ## Hook Secondary Failure
 

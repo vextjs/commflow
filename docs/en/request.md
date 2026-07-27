@@ -1,19 +1,6 @@
-# Request Usage
+# Request
 
-> This page is the user-facing usage chapter for request. It describes how users should create a request client, send calls, configure targets, override one call, provide context, use hooks, and handle errors after runtime implementation. `commflow@0.0.1` does not ship request runtime yet.
-
-## Contents
-
-- [When To Use It](#when-to-use-it)
-- [Create A Client](#create-a-client)
-- [Send A GET Request](#send-a-get-request)
-- [Send A POST Request](#send-a-post-request)
-- [Use Targets For Multiple Services](#use-targets-for-multiple-services)
-- [Override One Call](#override-one-call)
-- [Provide Request Context](#provide-request-context)
-- [Use Lifecycle Hooks](#use-lifecycle-hooks)
-- [Error Handling](#error-handling)
-- [VextJS Relationship](#vextjs-relationship)
+> Complete contract: create a request client, send one-shot calls, configure targets, override one call, provide context, use hooks, and handle errors. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
 
 ## When To Use It
 
@@ -47,7 +34,7 @@ const request = createCommflowRequestClient({
 | --- | --- |
 | `baseURL` | Default service URL for relative paths. |
 | `timeout` | Maximum wait for one request. |
-| `retry` | Retry count or policy for retryable failures. |
+| `retry` | Extra attempts for retryable failures; v1 uses a number. |
 | `headers` | Default request headers. |
 
 ## Send A GET Request
@@ -75,7 +62,18 @@ const response = await request.post('/orders', {
 const order = await response.json();
 ```
 
-POST, PUT, PATCH, and DELETE should not be retried aggressively by default. Enable stronger retry only when the business protocol provides an idempotency key.
+POST and PATCH should not be retried aggressively by default. PUT and DELETE are often idempotent, but still require business idempotency and server-side guarantees before stronger retry is enabled.
+
+## Body, Query, And Content-Type
+
+Default request helper rules:
+
+| Input | Target behavior |
+| --- | --- |
+| `request.get('/users?active=1')` | Keep query in the URL string or `URLSearchParams`; v1 does not add a dedicated `query` field. |
+| `request.post('/orders', plainObject)` | Serialize plain objects as JSON and set `content-type: application/json` when the user did not set one. |
+| `request.post('/upload', formData)` | Pass `FormData`, `Blob`, `ArrayBuffer`, `ReadableStream`, and other `BodyInit` values through to fetch. |
+| explicit `headers['content-type']` | User-provided headers win; commflow does not overwrite them. |
 
 ## Use Targets For Multiple Services
 
@@ -121,6 +119,24 @@ Override order:
 | Per-call options | Highest |
 | Target options | Middle |
 | Client defaults | Lowest |
+
+If `timeout` is omitted, commflow adds no timeout at this layer. If `retry` is omitted, it is `0`. The default `requestIdHeader` is `x-request-id`.
+
+## Cancellation And Signal
+
+```ts
+const controller = new AbortController();
+
+const responsePromise = request.get('/jobs/42', {
+  timeout: 3000,
+  signal: controller.signal
+});
+
+controller.abort();
+await responsePromise;
+```
+
+When users pass `signal` and set `timeout`, commflow combines them. Whichever fires first cancels the request and throws a structured error with `kind: 'aborted'` or `kind: 'timeout'`.
 
 ## Provide Request Context
 

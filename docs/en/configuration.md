@@ -1,26 +1,16 @@
 # Configuration
 
-> This page describes the target configuration model after runtime implementation. `commflow@0.0.1` does not ship runtime clients yet, so these options are not released API.
+> Complete contract: configure communication behavior at client, target, per-call, and adapter layers. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
 
-## Contents
+## How To Use This Page
 
-- [Page Role](#page-role)
-- [Configuration Layers](#configuration-layers)
-- [Core Options](#core-options)
-- [Target Configuration](#target-configuration)
-- [Hook Configuration](#hook-configuration)
-- [VextJS Boundary](#vextjs-boundary)
-- [Current Version Note](#current-version-note)
-
-## Page Role
-
-Configuration is the configuration chapter of the complete user documentation site. It explains how to choose fields, understand defaults, and reason about override order. After reading feature pages, users should return here for the shared timeout, retry, target, context, and hook model.
+Choose default timeout, retry/reconnect, and service addressing before creating a client, then use per-call options only for exceptions. Keep context, metadata, and hooks centralized so business code does not rebuild them for every call.
 
 ## Configuration Layers
 
 | Layer | Purpose | Examples |
 | --- | --- | --- |
-| client defaults | Default behavior for all calls under one client | `baseURL`, `timeout`, `retry` |
+| client defaults | Default behavior for all calls or connections under one client | `baseURL`, `timeout`, `retry`, `reconnect` |
 | target configuration | Named entries for multiple backend services | `targets: [{ name, baseURL }]` |
 | per-call options | Overrides one call only | `request.get('/path', { timeout: 1000 })` |
 | adapter configuration | Framework integration settings outside the core package | VextJS `propagateRequestId` |
@@ -31,12 +21,16 @@ Recommendation: put stable values at the client or target layer, and put tempora
 
 | Option | Applies to | Target meaning | Selection guidance |
 | --- | --- | --- | --- |
-| `baseURL` | request / SSE / RPC | Default service URL | Use when one client talks to one service. |
+| `baseURL` | request / SSE | Default service URL | Use when one client talks to one service. |
 | `headers` | request / RPC | Default request headers | Store shared headers, not fields that change every call. |
 | `timeout` | request / RPC | Maximum wait for one call | Start around 3000-10000ms, then tune by service SLA. |
-| `retry` | request / SSE / RPC / socket | Failure recovery policy | Enable for idempotent calls; be careful with non-idempotent writes. |
+| `retry` | request / RPC | Extra attempts after retryable failure | v1 uses a number; enable for idempotent calls and be careful with non-idempotent writes. |
+| `retryDelay` | request / RPC | Delay before retry | Use milliseconds or `(attempt) => ms`. |
+| `reconnect` | SSE / socket | Reconnect policy after connection loss | Not the same as request retry; it must handle close and resubscribe. |
 | `targets` | request / RPC | Named backend services | Use when one client reaches multiple internal services. |
-| `contextProvider` | request / RPC / adapter | Inject requestId, tenant, or trace metadata | Use host framework context instead of rebuilding metadata in business code. |
+| `resolver` | RPC | Resolve procedure/service to endpoint | Centralizes service discovery, static addresses, or load balancing. |
+| `contextProvider` | request / adapter | Inject requestId, tenant, or trace metadata | Use host framework context instead of rebuilding metadata in business code. |
+| `metadata` | RPC / SSE / socket | Propagate call or connection context | Use for requestId, trace, and tenant, not business body data. |
 | `hooks` | request / RPC | Observe or lightly adjust lifecycle | Good for logs, traces, and header injection, not business branching. |
 | `heartbeatInterval` | socket | Long-lived connection heartbeat interval | Match the server heartbeat requirements. |
 
@@ -111,7 +105,7 @@ VextJS is the first target consumer, but the core package should not be tied to 
 
 | Option | Layer | Notes |
 | --- | --- | --- |
-| `timeout` / `retry` | commflow core | Shared by request / RPC where possible. |
+| `timeout` / `retry` / `retryDelay` | commflow core | Shared by request / RPC where possible. |
 | `requestIdHeader` | commflow core or adapter shared | The adapter may provide a default. |
 | `propagateRequestId` | VextJS adapter | Controls whether the Vext request context propagates requestId. |
 | `proxy` / `fetch hook` compatibility | VextJS adapter | Keeps behavior stable while replacing `app.fetch`. |
@@ -120,4 +114,4 @@ VextJS is the first target consumer, but the core package should not be tied to 
 
 `commflow@0.0.1` has no runtime configuration surface. You do not need environment variables, proxy settings, retry policies, or VextJS integration options to use the current package.
 
-If you only want to verify the released package, read [Current Package Quick Check](./quick-start.md). If you want to understand how configuration will affect recovery, continue to [Errors And Retries](./errors-and-retries.md).
+If you only want to verify the released package, read [Current Version Quick Start](./quick-start.md). To understand how configuration affects recovery, continue to [Errors And Retries](./errors-and-retries.md).

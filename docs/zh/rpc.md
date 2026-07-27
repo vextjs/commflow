@@ -1,21 +1,6 @@
-# RPC 使用
+# RPC
 
-> 本页是 RPC 功能的用户使用章节。它参考 `vextjs-rpc` 的 router、procedure、typed client、streaming、metadata、resolver 和 VextJS-first 接入模型，说明 `commflow` 后续 RPC runtime 应如何被用户使用。当前 `commflow@0.0.1` 尚未发布 RPC runtime，本页 API 属于文档先行目标。
-
-## 目录导航
-
-- [适用场景](#适用场景)
-- [核心概念](#核心概念)
-- [定义共享契约](#定义共享契约)
-- [调用 unary procedure](#调用-unary-procedure)
-- [流式 RPC](#流式-rpc)
-- [VextJS 接入](#vextjs-接入)
-- [通用客户端](#通用客户端)
-- [metadata 与上下文透传](#metadata-与上下文透传)
-- [服务发现与负载均衡](#服务发现与负载均衡)
-- [重试边界](#重试边界)
-- [错误处理](#错误处理)
-- [与 request 的区别](#与-request-的区别)
+> 完整功能契约：使用 router、procedure、typed client、streaming、metadata 和 resolver 组织 RPC 调用；用户心智参考 `vextjs-rpc` 的成熟模型。当前可运行导出见 [当前版本快速开始](./quick-start.md)。
 
 ## 适用场景
 
@@ -77,7 +62,7 @@ export const userRpc = createCommflowRpcRouter({
 export type UserRpc = typeof userRpc;
 ```
 
-上面的 schema 写法是目标形态示例。实现前需要冻结真实 schema adapter；用户文档的重点是：输入、输出、上下文和 procedure 类型应该在同一份契约里定义。
+上面的 schema 写法表达用户契约：输入、输出、上下文和 procedure 类型在同一份 router 中定义。具体 schema adapter 可以替换，但不改变这个用户模型。
 
 ## 调用 unary procedure
 
@@ -110,7 +95,7 @@ const user = await rpc.user.getById({ id: '42' });
 
 ## 流式 RPC
 
-RPC 不只适合 unary 调用。参考 `vextjs-rpc`，`commflow` 后续 RPC 应区分三类 streaming procedure：
+RPC 不只适合 unary 调用。参考 `vextjs-rpc` 的用户模型，`commflow` RPC 区分三类 streaming procedure：
 
 | 类型 | 适用场景 |
 | --- | --- |
@@ -171,26 +156,88 @@ for await (const reply of rpc.chat.echo({ roomId: 'room-1' }, messages())) {
 
 ## VextJS 接入
 
-VextJS 是 `commflow` 的首个重点消费者。RPC 的推荐体验应该是一个插件同时完成服务端入口注册和 `app.rpc` 客户端挂载。
+VextJS 是 `commflow` 的首个重点消费者。宿主 route 拥有 RPC 路径；`commflow` RPC 只提供 handler、context bridge 和 typed client，不能由插件隐藏注册服务端入口。
 
 ```ts
-import { commflowRpcPlugin, staticResolver } from 'commflow/vextjs';
+import { createCommflowRpcClient, createCommflowRpcHandler, staticResolver } from 'commflow';
+import { definePlugin, defineRoutes } from 'vextjs';
 import { appRpc } from '../contracts/rpc';
 
-export default commflowRpcPlugin({
+export const appRpcHandler = createCommflowRpcHandler({
   router: appRpc,
-  resolver: staticResolver({
-    user: ['http://user-service:3000/rpc'],
-    order: ['http://order-service:3000/rpc']
-  }),
-  path: '/rpc',
   createContext: async ({ app, request }) => ({
     app,
     request,
     services: app.services,
-    auth: request.user,
-    requestId: request.headers['x-request-id'],
+    auth: request.auth,
+    requestId: request.requestId || request.headers['x-request-id'],
     traceparent: request.headers.traceparent
+  })
+});
+
+export const rpcRoutes = defineRoutes((app) => {
+  app.post('/rpc', { auth: true }, async (request, response) => {
+    return appRpcHandler.handleVext(request, response);
+  });
+});
+
+export default definePlugin({
+  name: 'commflow-rpc',
+  setup(app) {
+    app.extend('rpc', createCommflowRpcClient({
+      router: appRpc,
+      resolver: staticResolver({
+        user: ['http://user-service:3000/rpc'],
+        order: ['http://order-service:3000/rpc']
+      }),
+      metadata: () => ({
+        source: 'vext'
+      })
+    }));
+  }
+});
+```
+
+> `appRpcHandler.handleVext()` 表示 VextJS adapter 的目标形态；当前 `commflow@0.0.1` 尚未发布该 runtime。关键规则是：`/rpc` 路径、鉴权、中间件、OpenAPI 和热重载仍由 VextJS 的 route 系统负责。
+
+如果只需要 VextJS 进程内客户端，也可以只挂载 client：
+
+```ts
+export default definePlugin({
+  name: 'commflow-rpc-client',
+  setup(app) {
+    app.extend('rpc', createCommflowRpcClient({
+      router: appRpc,
+      metadata: () => ({
+        source: 'order-service'
+      }),
+      resolver: staticResolver({
+        user: ['http://user-service:3000/rpc']
+      })
+    }));
+  }
+});
+```
+
+通用 Node/Express/Koa/Fastify 用户也遵循同一规则：先创建 handler，再由宿主框架自己选择 path、中间件、鉴权与限流。
+
+```ts
+const rpcHandler = createCommflowRpcHandler({
+  router: appRpc,
+  createContext: ({ request }) => ({
+    requestId: request.headers.get('x-request-id') ?? undefined
+  })
+});
+```
+
+Host route owns the RPC path；commflow owns the RPC handler.
+
+```ts
+const rpc = createCommflowRpcClient({
+  router: appRpc,
+  resolver: staticResolver({
+    user: ['http://user-service:3000/rpc'],
+    order: ['http://order-service:3000/rpc']
   })
 });
 ```
@@ -211,9 +258,9 @@ export class OrderService {
 默认建议：
 
 - 默认路径使用 `/rpc`，需要隔离内部入口时再改成 `/internal/rpc`。
-- 默认复用 VextJS 的 `app.services`、`request.user`、`x-request-id` 和 `traceparent`。
+- 默认复用 VextJS 的 `app.services`、`request.auth`、`request.requestId`、`x-request-id` 和 `traceparent`。
 - 默认出站请求复用后续 `commflow` request core，而不是在 RPC 里重新实现 fetch 编排。
-- 需要单侧能力时，允许 `server: false` 或 `client: false`。
+- 需要单侧能力时，只创建 handler 或只挂载 client。
 
 ## 通用客户端
 
@@ -297,7 +344,7 @@ RPC 错误建议分层：
 
 | 错误 | 含义 |
 | --- | --- |
-| transport error | timeout、network、abort。 |
+| transport error | timeout、network、aborted。 |
 | protocol error | procedure 不存在、参数不合法。 |
 | business error | 服务返回的业务失败。 |
 | contract error | 类型契约不匹配。 |

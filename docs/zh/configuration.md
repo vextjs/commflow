@@ -1,26 +1,16 @@
 # 配置指南
 
-> 本页描述开发完成后的目标配置模型。当前 `commflow@0.0.1` 尚未发布 runtime client，因此这些配置还不是已发布 API。
+> 完整功能契约：在 client、target、单次调用和 adapter 四层配置通信行为。当前可运行导出见 [当前版本快速开始](./quick-start.md)。
 
-## 目录导航
+## 如何使用本页
 
-- [页面角色](#页面角色)
-- [配置分层](#配置分层)
-- [核心配置项](#核心配置项)
-- [Target 配置](#target-配置)
-- [Hook 配置](#hook-配置)
-- [VextJS 配置边界](#vextjs-配置边界)
-- [当前版本说明](#当前版本说明)
-
-## 页面角色
-
-配置指南是完整用户文档站中的配置章节，回答“字段怎么选、默认值怎么理解、覆盖规则是什么”。用户阅读功能页后，应回到本页确认 timeout、retry、target、context 和 hook 的统一配置口径。
+创建 client 前先确认默认 timeout、retry/reconnect 和服务定位方式；需要单次差异时再使用调用级覆盖。context、metadata 与 hook 应集中配置，避免业务代码重复拼装。
 
 ## 配置分层
 
 | 层级 | 作用 | 示例 |
 | --- | --- | --- |
-| client 默认配置 | 给同一个 client 下所有调用设置默认行为 | `baseURL`、`timeout`、`retry` |
+| client 默认配置 | 给同一个 client 下所有调用或连接设置默认行为 | `baseURL`、`timeout`、`retry`、`reconnect` |
 | target 配置 | 给多个后端服务设置命名入口 | `targets: [{ name, baseURL }]` |
 | 单次调用配置 | 只覆盖本次调用 | `request.get('/path', { timeout: 1000 })` |
 | adapter 配置 | 框架接入层配置，不进入 core 强绑定 | VextJS `propagateRequestId` |
@@ -31,12 +21,16 @@
 
 | 配置 | 适用能力 | 目标含义 | 选择建议 |
 | --- | --- | --- | --- |
-| `baseURL` | request / SSE / RPC | 默认服务地址 | 同一个 client 只访问一个服务时使用。 |
+| `baseURL` | request / SSE | 默认服务地址 | 同一个 client 只访问一个服务时使用。 |
 | `headers` | request / RPC | 默认请求头 | 放通用 headers，不要放每次都变化的字段。 |
 | `timeout` | request / RPC | 单次调用最长等待时间 | 用户可从 3000-10000ms 起步，再按服务 SLA 调整。 |
-| `retry` | request / SSE / RPC / socket | 失败恢复策略 | 对幂等请求可启用；非幂等写入默认谨慎。 |
+| `retry` | request / RPC | 失败后的额外尝试次数 | v1 使用数字；对幂等请求可启用，非幂等写入默认谨慎。 |
+| `retryDelay` | request / RPC | retry 间隔 | 可用毫秒数或 `(attempt) => ms`。 |
+| `reconnect` | SSE / socket | 长连接断开后的重连策略 | 不等同于 request retry，需要处理关闭和重新订阅。 |
 | `targets` | request / RPC | 多后端服务命名入口 | 多个内部服务共用一个 client 时使用。 |
-| `contextProvider` | request / RPC / adapter | 注入 requestId、tenant、trace metadata | 放宿主框架上下文，不要在业务代码里重复拼。 |
+| `resolver` | RPC | procedure 到 endpoint 的解析 | 服务发现、静态地址或负载均衡都在这里收口。 |
+| `contextProvider` | request / adapter | 注入 requestId、tenant、trace metadata | 放宿主框架上下文，不要在业务代码里重复拼。 |
+| `metadata` | RPC / SSE / socket | 透传调用或连接上下文 | 不要放业务 body；用于 requestId、trace、tenant。 |
 | `hooks` | request / RPC | 观察或轻量调整生命周期 | 用于日志、trace、headers 注入，不建议承载业务分支。 |
 | `heartbeatInterval` | socket | 长连接心跳间隔 | 根据服务端心跳要求设置。 |
 
@@ -111,7 +105,7 @@ VextJS 是首个重点消费者，但 core 包不应强绑定 VextJS。框架相
 
 | 配置 | 所属层 | 说明 |
 | --- | --- | --- |
-| `timeout` / `retry` | commflow core | request / RPC 可共享。 |
+| `timeout` / `retry` / `retryDelay` | commflow core | request / RPC 可共享。 |
 | `requestIdHeader` | commflow core 或 adapter 共享 | 可由 adapter 提供默认值。 |
 | `propagateRequestId` | VextJS adapter | 是否从 Vext request context 透传 requestId。 |
 | `proxy` / `fetch hook` 兼容 | VextJS adapter | 用于替换 `app.fetch` 时保持行为稳定。 |
@@ -120,4 +114,4 @@ VextJS 是首个重点消费者，但 core 包不应强绑定 VextJS。框架相
 
 `commflow@0.0.1` 没有运行时配置面。安装当前包不需要环境变量、proxy 设置、retry policy 或 VextJS integration options。
 
-如果你只想验证当前发布包，请阅读 [当前包快速验证](./quick-start.md)。如果你要理解配置未来如何影响错误和重试，请继续阅读 [错误与重试](./errors-and-retries.md)。
+如果你只想验证当前发布包，请阅读 [当前版本快速开始](./quick-start.md)。如果你要理解配置如何影响错误和重试，请继续阅读 [错误与重试](./errors-and-retries.md)。

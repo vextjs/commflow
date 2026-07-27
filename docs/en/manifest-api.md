@@ -2,15 +2,6 @@
 
 `commflow@0.0.1` currently exposes a manifest API. The manifest describes the planned communication surface, but it is not a request, SSE, RPC, or socket runtime client.
 
-## Contents
-
-- [Import](#import)
-- [Exports](#exports)
-- [Manifest fields](#manifest-fields)
-- [Channel descriptor fields](#channel-descriptor-fields)
-- [Current descriptor values](#current-descriptor-values)
-- [What this API does not do](#what-this-api-does-not-do)
-
 ## Import
 
 ```ts

@@ -35,14 +35,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Typecheck
-        run: npm run typecheck
+      - name: Verify package
+        run: npm run verify:package
 
-      - name: Build
-        run: npm run build
-
-      - name: Test
-        run: npm test
+      - name: Verify docs
+        run: npm run verify:docs
 
       - name: Runtime dependency check
         run: npm ls --omit=dev
@@ -50,5 +47,8 @@ jobs:
       - name: Security audit
         run: npm audit --omit=dev
 
-      - name: Package dry run
-        run: npm run pack:dry
+      - name: Website dependency check
+        run: npm --prefix website ls --omit=dev
+
+      - name: Website security audit
+        run: npm --prefix website audit --omit=dev

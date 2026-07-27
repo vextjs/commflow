@@ -1,5 +1,12 @@
 # Unreleased Changes
 
+## 2026-07-22
+
+- **Documentation contract** Closed the confirmed A/B scope by removing maintainer/planning language from final-user paths, adding shared capability and transport scenario matrices, and aligning request retry/error/abort wording with the frozen request CP2 contract.
+- **VextJS integration** Clarified that host routes own inbound RPC paths while `commflow` owns the RPC handler/context bridge; added VextJS config and type augmentation examples without introducing a framework-owned route API.
+- **Documentation delivery** Added `verify:docs`, generated HTML/link/user-contract checks, GitHub Pages deployment workflow, Rspress 2.0.18, sitemap origin, and a mobile navigation accessibility patch.
+- **Release workflow** Added `verify:package` and wired CI, publish, and `prepublishOnly` to the same package verification script; trusted publishing/OIDC remains deferred.
+
 ## 2026-07-02
 
 - **Documentation site** Added the first Rspress-based documentation site structure with English and Chinese docs for current manifest APIs and request preview boundaries.

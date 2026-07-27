@@ -1,16 +1,6 @@
-# Request Preview
+# Request Design Draft
 
-> Preview / Unreleased: this page describes the planned request runtime direction. It is not a released API reference.
-
-## Contents
-
-- [Purpose](#purpose)
-- [What you can do now](#what-you-can-do-now)
-- [What not to import yet](#what-not-to-import-yet)
-- [Planned capabilities](#planned-capabilities)
-- [Hook semantics](#hook-semantics)
-- [What is intentionally not promised](#what-is-intentionally-not-promised)
-- [When this becomes a real guide](#when-this-becomes-a-real-guide)
+> Design Preview / Unreleased: this page records request design choices that have not entered the complete contract. It is not a production import guide.
 
 ## Purpose
 
@@ -23,7 +13,7 @@ Today, you can:
 - install `commflow`
 - read the released [Manifest API](./manifest-api.md)
 - inspect the `request` descriptor
-- use this page to understand the intended direction before runtime code exists
+- compare unsettled request design choices
 
 ## What Not To Import Yet
 
@@ -55,8 +45,8 @@ This page does not promise:
 - a migration path from VextJS `app.fetch`
 - production support for timeout, retry, proxy, or hook behavior
 
-Those details will be documented only after implementation, tests, and release notes exist.
+Treat these details as production imports only after [Current Version Quick Start](./quick-start.md) and release notes list them as released.
 
-## When This Becomes A Real Guide
+## How To Tell When It Is Available
 
-This preview can become a formal guide after a release ships a real request runtime and an executable example proves the import path, options, return shape, and failure behavior.
+Use current-version documentation as authority. An import path, option, return shape, or failure behavior is usable only after it appears in [Current Version Quick Start](./quick-start.md) or the matching release API reference. [Request](./request.md) remains the complete task guide.

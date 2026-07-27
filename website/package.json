@@ -12,8 +12,8 @@
     "node": ">=20.19.0 || >=22.12.0"
   },
   "dependencies": {
-    "@rspress/core": "^2.0.15",
-    "@rspress/plugin-sitemap": "^2.0.15"
+    "@rspress/core": "^2.0.18",
+    "@rspress/plugin-sitemap": "^2.0.18"
   },
   "devDependencies": {
     "@types/node": "24.0.13",

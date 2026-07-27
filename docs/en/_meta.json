@@ -2,7 +2,7 @@
   {
     "type": "file",
     "name": "index",
-    "label": "Home"
+    "label": "Landing Page"
   },
   {
     "type": "section-header",
@@ -11,7 +11,7 @@
   {
     "type": "file",
     "name": "user-manual",
-    "label": "Start Here"
+    "label": "User Guide"
   },
   {
     "type": "file",
@@ -20,31 +20,31 @@
   },
   {
     "type": "section-header",
-    "label": "Communication Features"
+    "label": "Communication"
   },
   {
     "type": "file",
     "name": "request",
-    "label": "Request Usage"
+    "label": "Request"
   },
   {
     "type": "file",
     "name": "sse",
-    "label": "SSE Usage"
+    "label": "SSE"
   },
   {
     "type": "file",
     "name": "rpc",
-    "label": "RPC Usage"
+    "label": "RPC"
   },
   {
     "type": "file",
     "name": "socket",
-    "label": "Socket Usage"
+    "label": "Socket"
   },
   {
     "type": "section-header",
-    "label": "Configuration And Recovery"
+    "label": "Configuration & Reliability"
   },
   {
     "type": "file",
@@ -63,36 +63,40 @@
   },
   {
     "type": "section-header",
-    "label": "Integration"
+    "label": "VextJS"
   },
   {
     "type": "file",
     "name": "vext-integration",
-    "label": "VextJS Integration"
+    "label": "VextJS Adoption"
   },
   {
     "type": "section-header",
-    "label": "Current Version And Reference"
+    "label": "Current Version 0.0.1"
   },
   {
     "type": "file",
     "name": "quick-start",
-    "label": "Current Package Quick Check"
+    "label": "Quick Start"
   },
   {
     "type": "file",
     "name": "manifest-api",
-    "label": "Manifest API"
+    "label": "Manifest API Reference"
   },
   {
     "type": "file",
     "name": "transports",
-    "label": "Transport Map"
+    "label": "Capability Status"
+  },
+  {
+    "type": "section-header",
+    "label": "Design Preview"
   },
   {
     "type": "file",
     "name": "request-preview",
-    "label": "Request Preview"
+    "label": "Request Draft"
   },
   {
     "type": "divider"

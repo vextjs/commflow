@@ -1,28 +1,19 @@
 # 错误与重试
 
-> 本页描述开发完成后的目标错误模型。当前 `commflow@0.0.1` 尚未发布 request / SSE / RPC / socket runtime，因此这些错误类型还不是已发布 API。
+> 完整功能契约：区分 HTTP 响应、timeout、network、aborted 与 hook secondary failure，并为每类失败选择恢复策略。当前可运行导出见 [当前版本快速开始](./quick-start.md)。
 
-## 目录导航
+## 如何使用本页
 
-- [页面角色](#页面角色)
-- [结果分类](#结果分类)
-- [Request 错误处理](#request-错误处理)
-- [重试策略](#重试策略)
-- [Hook secondary failure](#hook-secondary-failure)
-- [排错入口](#排错入口)
-
-## 页面角色
-
-本页是完整用户文档站中的错误与恢复章节，解释错误、重试和恢复路径。安装、导入、Node 版本或“为什么没有 runtime export”等当前版本问题，见 [FAQ 与排错](./troubleshooting.md)。
+先按结果分类判断调用是否收到了有效响应，再决定重试、降级或暴露给业务。安装、导入、Node 版本或当前导出问题见 [FAQ 与排错](./troubleshooting.md)。
 
 ## 结果分类
 
-`commflow` 的目标错误模型要让用户区分三类结果：
+`commflow` 的错误模型区分三类结果：
 
 | 类型 | 默认行为 | 用户怎么处理 |
 | --- | --- | --- |
 | HTTP 4xx/5xx | request 默认返回 `Response` | 用 `response.ok` 或 failure helper 判断。 |
-| timeout / network / abort | 抛出结构化错误 | 根据 `error.kind` 决定重试、告警或降级。 |
+| timeout / network / aborted | 抛出结构化错误 | 根据 `error.kind` 决定重试、告警或降级。 |
 | hook secondary failure | 不覆盖主结果 | 记录日志或诊断信息。 |
 
 这样的边界能避免一个常见误区：HTTP 500 不一定等于 transport error；它仍然是服务端给出了 HTTP 响应。
@@ -51,7 +42,7 @@ try {
 | --- | --- | --- |
 | `timeout` | 单次调用超过 `timeout` | 可重试、告警或降级。 |
 | `network` | DNS、连接、TLS 或 socket 层失败 | 可重试；需要记录上游地址。 |
-| `abort` | 用户或宿主主动取消 | 通常不重试。 |
+| `aborted` | 用户或宿主主动取消 | 通常不重试。 |
 | `config` | 配置缺失或不合法 | 修配置，不应自动重试。 |
 | `hook` | 可阻断 hook 失败 | 修 hook；保留原始错误链。 |
 
@@ -71,13 +62,12 @@ try {
 
 ```ts
 const request = createCommflowRequestClient({
-  retry: {
-    attempts: 2,
-    delay: 200,
-    backoff: 'exponential'
-  }
+  retry: 2,
+  retryDelay: (attempt) => attempt * 200
 });
 ```
+
+`retry` 表示额外尝试次数；`retryDelay` 表示下一次尝试前的等待时间。SSE 和 socket 使用 `reconnect`，不使用 request 的 `retry` 字段。
 
 ## Hook secondary failure
 
@@ -98,4 +88,4 @@ const request = createCommflowRequestClient({
 | 当前包没有 `createCommflowRequestClient` | [FAQ 与排错](./troubleshooting.md) |
 | 不知道 timeout / retry 怎么配置 | [配置指南](./configuration.md) |
 | 不知道 request、SSE、RPC、socket 选哪个 | [运行时指南](./runtime-guides.md) |
-| VextJS 替换 `app.fetch` 后行为变化 | [VextJS 集成方向](./vext-integration.md) |
+| VextJS 接入后行为变化 | [接入 VextJS](./vext-integration.md) |

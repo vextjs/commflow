@@ -1,17 +1,6 @@
-# commflow Quick Start
+# Current Version Quick Start
 
 If this is your first time using `commflow`, start here. This page only shows APIs that exist in `commflow@0.0.1`.
-
-## Contents
-
-- [Install](#install)
-- [Runtime requirement](#runtime-requirement)
-- [Read the manifest](#read-the-manifest)
-- [Run it](#run-it)
-- [Expected output](#expected-output)
-- [What the output means](#what-the-output-means)
-- [What this does not include yet](#what-this-does-not-include-yet)
-- [Next steps](#next-steps)
 
 ## Install
 
@@ -115,4 +104,4 @@ The manifest describes the current project direction, not released runtime clien
 - Read [Transport Map](./transports.md) for the long-term channel model.
 - Read [Request Preview](./request-preview.md) for planned request capabilities.
 - Read [Troubleshooting](./troubleshooting.md) if import or version checks fail.
-- Read [VextJS Integration](./vext-integration.md) for the first target consumer.
+- Read [VextJS Adoption](./vext-integration.md) for capability mapping, adoption stages, and compatibility checks.
