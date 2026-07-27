@@ -1,3 +1,8 @@
+
+## 0.0.2 — 2026-07-27
+
+- chore: publish repository/homepage metadata for GitHub org `devcodex-labs` (npm package name unchanged: `commflow`).
+
 # Unreleased Changes
 
 ## 2026-07-22
