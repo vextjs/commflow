@@ -6,12 +6,36 @@
   },
   {
     "type": "section-header",
-    "label": "开始使用"
+    "label": "当前发布版本 0.0.2"
+  },
+  {
+    "type": "file",
+    "name": "quick-start",
+    "label": "快速开始"
+  },
+  {
+    "type": "file",
+    "name": "manifest-api",
+    "label": "Manifest API 参考"
+  },
+  {
+    "type": "file",
+    "name": "transports",
+    "label": "能力状态"
+  },
+  {
+    "type": "file",
+    "name": "troubleshooting",
+    "label": "FAQ 与排错"
+  },
+  {
+    "type": "section-header",
+    "label": "产品功能手册（规划 API）"
   },
   {
     "type": "file",
     "name": "user-manual",
-    "label": "用户手册"
+    "label": "产品功能手册"
   },
   {
     "type": "file",
@@ -20,7 +44,7 @@
   },
   {
     "type": "section-header",
-    "label": "通信方式"
+    "label": "通信方式（规划 API）"
   },
   {
     "type": "file",
@@ -44,7 +68,7 @@
   },
   {
     "type": "section-header",
-    "label": "配置与可靠性"
+    "label": "配置与可靠性（规划 API）"
   },
   {
     "type": "file",
@@ -57,13 +81,8 @@
     "label": "错误与重试"
   },
   {
-    "type": "file",
-    "name": "troubleshooting",
-    "label": "FAQ 与排错"
-  },
-  {
     "type": "section-header",
-    "label": "VextJS 接入"
+    "label": "VextJS：当前替代与规划接入"
   },
   {
     "type": "file",
@@ -72,22 +91,12 @@
   },
   {
     "type": "section-header",
-    "label": "当前版本 0.0.1"
+    "label": "文档入口"
   },
   {
     "type": "file",
-    "name": "quick-start",
-    "label": "快速开始"
-  },
-  {
-    "type": "file",
-    "name": "manifest-api",
-    "label": "Manifest API 参考"
-  },
-  {
-    "type": "file",
-    "name": "transports",
-    "label": "能力状态"
+    "name": "doc-index",
+    "label": "文档地图"
   },
   {
     "type": "section-header",
@@ -97,13 +106,5 @@
     "type": "file",
     "name": "request-preview",
     "label": "Request 草案"
-  },
-  {
-    "type": "divider"
-  },
-  {
-    "type": "file",
-    "name": "doc-index",
-    "label": "文档地图"
   }
 ]

@@ -1,13 +1,13 @@
 [
   {
-    "text": "User Guide",
-    "link": "/user-manual",
-    "activeMatch": "^/(user-manual|runtime-guides|request|sse|rpc|socket|configuration|errors-and-retries|vext-integration|troubleshooting|request-preview|doc-index)"
+    "text": "Current Release 0.0.2",
+    "link": "/quick-start",
+    "activeMatch": "^/(quick-start|manifest-api|transports|troubleshooting)"
   },
   {
-    "text": "Current Version",
-    "link": "/quick-start",
-    "activeMatch": "^/(quick-start|manifest-api|transports)"
+    "text": "Product Guide (Planned APIs)",
+    "link": "/user-manual",
+    "activeMatch": "^/(user-manual|runtime-guides|request|sse|rpc|socket|configuration|errors-and-retries|vext-integration|request-preview)"
   },
   {
     "text": "Project",

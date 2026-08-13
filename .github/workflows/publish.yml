@@ -13,12 +13,15 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       id-token: write
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -35,11 +38,47 @@ jobs:
             exit 1
           fi
 
+      - name: Verify release commit is on the default branch
+        run: |
+          DEFAULT_BRANCH="${{ github.event.repository.default_branch }}"
+          git fetch --no-tags origin "+refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
+          if ! git merge-base --is-ancestor "${GITHUB_SHA}" "origin/${DEFAULT_BRANCH}"; then
+            echo "Release commit ${GITHUB_SHA} is not reachable from ${DEFAULT_BRANCH}"
+            exit 1
+          fi
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify package
-        run: npm run verify:package
+      - name: Verify release
+        run: npm run verify:release
+
+      - name: Verify Pages deployment for release commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/runs?head_sha=${GITHUB_SHA}&status=success&per_page=1"
+
+          for attempt in {1..40}; do
+            response="$(curl --fail --silent --show-error \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "${endpoint}")"
+            deployment_url="$(printf '%s' "${response}" | node -e "let input = ''; process.stdin.on('data', (chunk) => input += chunk); process.stdin.on('end', () => { const data = JSON.parse(input); process.stdout.write(data.workflow_runs?.[0]?.html_url ?? ''); });")"
+
+            if [ -n "${deployment_url}" ]; then
+              echo "Verified documentation deployment: ${deployment_url}"
+              exit 0
+            fi
+
+            echo "Waiting for a successful Pages deployment for ${GITHUB_SHA} (${attempt}/40)..."
+            sleep 15
+          done
+
+          echo "No successful Pages deployment was found for ${GITHUB_SHA}."
+          exit 1
 
       - name: Publish to npm
         run: npm publish --provenance --access public

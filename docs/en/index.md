@@ -10,20 +10,20 @@ hero:
     alt: commflow logo
   actions:
     - theme: brand
-      text: Read The User Guide
-      link: /user-manual
-    - theme: alt
-      text: Current Version Quick Start
+      text: Current Release Quick Start
       link: /quick-start
     - theme: alt
-      text: Choose A Communication Style
-      link: /runtime-guides
+      text: Product Guide (Planned APIs)
+      link: /user-manual
+    - theme: alt
+      text: Current Capability Status
+      link: /transports
 
 features:
   - title: One communication model
     details: request, SSE, RPC, and socket share a consistent model for targets, context, errors, and reliability.
   - title: Four transport families
-    details: The final target covers request, SSE, RPC, and socket, not only the current manifest.
+    details: request, SSE, RPC, and socket are planned product capabilities; the current package only provides the manifest.
   - title: VextJS-first
     details: VextJS is the first target consumer, while commflow core stays framework-agnostic.
   - title: Organized by task
@@ -38,20 +38,21 @@ features:
 
 | Your goal | Start here |
 | --- | --- |
-| Use the current npm release | [Current Version Quick Start](./quick-start.md) |
-| Learn the complete commflow model | [commflow User Guide](./user-manual.md) |
-| Choose between four communication styles | [Feature Overview](./runtime-guides.md) |
+| Use the current npm release | [Current Release Quick Start](./quick-start.md) |
+| Inspect released exports | [Manifest API](./manifest-api.md) |
+| Check the current versus planned boundary | [Capability Status](./transports.md) |
+| Learn the planned complete product model | [Product Guide (Planned APIs)](./user-manual.md) |
 | Fix an import, version, or call issue | [Troubleshooting](./troubleshooting.md) |
 
-## Complete User Guide
+## Planned Product Guide
 
-`commflow` uses one framework-agnostic communication layer for one-shot requests, server events, procedure calls, and bidirectional connections. Start with the [commflow User Guide](./user-manual.md), then open [Request](./request.md), [SSE](./sse.md), [RPC](./rpc.md), [Socket](./socket.md), [Configuration](./configuration.md), or [Errors And Retries](./errors-and-retries.md) for the task at hand.
+`commflow` is designed as one framework-agnostic communication layer for one-shot requests, server events, procedure calls, and bidirectional connections. Start with the [Product Guide (Planned APIs)](./user-manual.md), then open [Request](./request.md), [SSE](./sse.md), [RPC](./rpc.md), [Socket](./socket.md), [Configuration](./configuration.md), or [Errors And Retries](./errors-and-retries.md) for the task at hand.
 
-Together these pages form the complete user guide. Each page solves one user task without requiring knowledge of project implementation or documentation maintenance.
+Together these pages form the final-user product guide. Each page solves one user task, but its runtime APIs are not published by `commflow@0.0.2` and must not be used as current production imports.
 
-## Current Implementation State
+## Current Release 0.0.2
 
-`commflow@0.0.1` is a published skeleton package. It exposes a stable project manifest API that describes the planned transport families, but it does not yet ship request, SSE, RPC, or socket runtime clients.
+`commflow@0.0.2` is a published skeleton package. It exposes a stable project manifest API that describes the planned transport families, but it does not yet ship request, SSE, RPC, or socket runtime clients.
 
 The current package exports:
 
@@ -59,18 +60,14 @@ The current package exports:
 - `createCommflowManifest()`
 - TypeScript types for the transport manifest
 
-There is no runtime configuration surface in `0.0.1`. You do not need environment variables, proxy settings, retry policies, or VextJS options to use the current manifest API. See [Current Version Quick Start](./quick-start.md) for the runnable example and complete status.
+There is no runtime configuration surface in `0.0.2`. You do not need environment variables, proxy settings, retry policies, or VextJS options to use the current manifest API. See [Current Release Quick Start](./quick-start.md) for the runnable example and complete status.
 
 ## Where To Go Next
 
-- Start with the [commflow User Guide](./user-manual.md) for the complete feature scope and reading path.
-- Read [Feature Overview](./runtime-guides.md) to choose request, SSE, RPC, or socket.
-- Read [Request](./request.md), [SSE](./sse.md), [RPC](./rpc.md), and [Socket](./socket.md) for each feature.
-- Read [Configuration](./configuration.md) for timeout, retry, targets, and hooks.
-- Read [Errors And Retries](./errors-and-retries.md) for failure recovery boundaries.
-- Read [VextJS Adoption](./vext-integration.md) for compatibility goals and prerequisites.
-- Use [Current Version Quick Start](./quick-start.md) for the currently executable API.
+- Use [Current Release Quick Start](./quick-start.md) for the currently executable API.
 - Read [Manifest API](./manifest-api.md) for every released export and field.
 - Read [Transport Map](./transports.md) to understand the four communication families.
+- For planned future adoption, read the [Product Guide](./user-manual.md), [Feature Overview](./runtime-guides.md), [Request](./request.md), [SSE](./sse.md), [RPC](./rpc.md), and [Socket](./socket.md).
+- Read [Configuration](./configuration.md), [Errors And Retries](./errors-and-retries.md), and [VextJS Adoption](./vext-integration.md) for planned compatibility behavior.
 - Only use [Request Design Draft](./request-preview.md) when evaluating unsettled API sketches.
 - Use [Troubleshooting](./troubleshooting.md) if an import, Node version, or preview API expectation fails.

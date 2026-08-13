@@ -2,7 +2,31 @@
 
 VextJS is the first intended consumer of `commflow`, while `commflow` core remains framework-agnostic. Adoption moves communication orchestration into `commflow` without losing VextJS request context, logging, hooks, or proxy behavior.
 
-> Current release: `commflow@0.0.1` only provides the manifest API, and VextJS does not expose a public injection point for replacing its built-in `app.fetch`. You can complete the capability inventory and migration design now; use [Current Version Quick Start](./quick-start.md) for runnable package code.
+> **Current release:** `commflow@0.0.2` only provides the manifest API; it has no request runtime or VextJS adapter. VextJS does not expose a public `app.setFetch()` API, so a plugin cannot directly replace built-in `app.fetch`.
+>
+> **Available in VextJS today:** create a dedicated subclient with `app.fetch.create()` and mount it with `app.extend()`. This does not replace `app.fetch` and does not depend on the unreleased commflow runtime.
+
+## Use A Dedicated VextJS Client Today
+
+This is a runnable shape using published VextJS APIs to create an isolated client for one downstream service:
+
+```ts
+// src/plugins/service-clients.ts
+import { definePlugin } from 'vextjs';
+
+export default definePlugin({
+  name: 'service-clients',
+  setup(app) {
+    app.extend('userClient', app.fetch.create({
+      baseURL: process.env.USER_SERVICE_URL ?? 'http://user-service:3001',
+      timeout: 5000,
+      retry: 2
+    }));
+  }
+});
+```
+
+This subclient is a dedicated instance of current VextJS `app.fetch`, not a `commflow` client. It does not replace `app.fetch`. Use this or built-in `app.fetch` for an outbound call you need today; use [Current Release Quick Start](./quick-start.md) to inspect the current `commflow` package.
 
 ## Inventory Existing Behavior First
 
@@ -18,11 +42,11 @@ VextJS `app.fetch` already owns the behaviors below. Adoption must preserve each
 | outbound hooks and structured logs | hooks / adapter | Preserve method, URL, status, duration, requestId, and error fields |
 | `app.fetch.proxy` | VextJS adapter | Preserve response passthrough, header allowlists, explicit Authorization forwarding, and client-disconnect handling |
 
-## Recommended Adoption Path
+## Planned commflow Adoption Path (Not A Current Import)
 
 ### Stage 1: Mount In Parallel
 
-Create a request client in a VextJS plugin and mount a separate entry with `app.extend()`. Keep `app.fetch` in place and migrate one low-risk downstream service first.
+After `commflow` publishes a request runtime, create a request client in a VextJS plugin and mount a separate entry with `app.extend()`. Keep `app.fetch` in place and migrate one low-risk downstream service first.
 
 ```ts
 import { createCommflowRequestClient } from 'commflow';
@@ -55,7 +79,7 @@ export default definePlugin({
 });
 ```
 
-This is the complete-contract adoption shape, not a runnable `commflow@0.0.1` import. Parallel mounting lets you verify the request core without changing framework internals.
+This is the planned-contract adoption shape, not a runnable `commflow@0.0.2` import. Parallel mounting lets you verify the future request core without changing framework internals.
 
 The application config must define where `services.user` comes from:
 
@@ -119,4 +143,4 @@ After request adoption is stable, add the capabilities you need:
 
 ## Using The Current Release
 
-When you use `commflow@0.0.1`, do not import the request client shown on this page. Run [Current Version Quick Start](./quick-start.md) to verify the manifest, and use this page's capability map and compatibility checklist when evaluating complete adoption.
+When you use `commflow@0.0.2`, do not import the request client from this page's planned section. Run [Current Release Quick Start](./quick-start.md) to verify the manifest; for a VextJS outbound client today, use the `app.fetch.create()` + `app.extend()` path above.

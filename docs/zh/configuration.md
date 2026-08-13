@@ -1,6 +1,6 @@
 # 配置指南
 
-> 完整功能契约：在 client、target、单次调用和 adapter 四层配置通信行为。当前可运行导出见 [当前版本快速开始](./quick-start.md)。
+> **规划 API：** 本页说明 runtime 发布后的 client、target、单次调用和 adapter 配置。`commflow@0.0.2` 没有运行时配置面；当前可运行导出见 [当前版本快速开始](./quick-start.md)。
 
 ## 如何使用本页
 
@@ -112,6 +112,6 @@ VextJS 是首个重点消费者，但 core 包不应强绑定 VextJS。框架相
 
 ## 当前版本说明
 
-`commflow@0.0.1` 没有运行时配置面。安装当前包不需要环境变量、proxy 设置、retry policy 或 VextJS integration options。
+`commflow@0.0.2` 没有运行时配置面。安装当前包不需要环境变量、proxy 设置、retry policy 或 VextJS integration options。
 
 如果你只想验证当前发布包，请阅读 [当前版本快速开始](./quick-start.md)。如果你要理解配置如何影响错误和重试，请继续阅读 [错误与重试](./errors-and-retries.md)。

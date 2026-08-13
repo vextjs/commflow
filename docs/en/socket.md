@@ -1,6 +1,6 @@
 # Socket
 
-> Complete contract: establish bidirectional long-lived connections and handle messages, events, heartbeat, reconnect, authentication, errors, and closing. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
+> **Planned APIs:** This page documents the final socket workflow. `commflow@0.0.2` does not export a socket runtime; do not use its imports as current production imports. See [Current Release Quick Start](./quick-start.md) for runnable exports.
 
 ## When To Use It
 

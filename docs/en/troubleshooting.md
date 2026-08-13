@@ -1,6 +1,6 @@
 # Troubleshooting
 
-This page covers the first problems a new `commflow@0.0.1` user is most likely to hit.
+This page covers the first problems a new `commflow@0.0.2` user is most likely to hit.
 
 ## Node.js Version
 
@@ -30,7 +30,7 @@ const { createCommflowManifest } = await import('commflow');
 
 ## There Is No Request Client Export
 
-That is expected in `commflow@0.0.1`.
+That is expected in `commflow@0.0.2`.
 
 The released API is limited to manifest metadata:
 
@@ -42,7 +42,7 @@ Request timeout, retry, proxy, hooks, SSE, RPC, and socket runtime clients are p
 
 ## Configuration
 
-There is no runtime configuration surface in `commflow@0.0.1` because runtime clients have not shipped yet.
+There is no runtime configuration surface in `commflow@0.0.2` because runtime clients have not shipped yet.
 
 You do not need environment variables, config files, proxy settings, retry policies, or VextJS integration options to use the current manifest API.
 
@@ -50,8 +50,8 @@ You do not need environment variables, config files, proxy settings, retry polic
 
 Choose an entry point by goal:
 
-- [Current Version Quick Start](./quick-start.md)
-- [Complete User Guide](./user-manual.md)
+- [Current Release Quick Start](./quick-start.md)
+- [Product Guide (Planned APIs)](./user-manual.md)
 - [Feature Overview](./runtime-guides.md)
 - [Manifest API](./manifest-api.md)
 - [Capability Status](./transports.md)

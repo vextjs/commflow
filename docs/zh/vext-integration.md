@@ -2,7 +2,31 @@
 
 VextJS 是 `commflow` 的首个重点消费者，但 `commflow` core 保持框架无关。接入目标是把通信编排移到 `commflow`，同时保留 VextJS 的 request context、日志、hook 和 proxy 体验。
 
-> 当前版本：`commflow@0.0.1` 只提供 manifest API，VextJS 也尚未开放替换内置 `app.fetch` 的公共注入点。你可以先按本页完成能力盘点和迁移设计；可运行的当前包示例见 [当前版本快速开始](./quick-start.md)。
+> **当前发布版本：** `commflow@0.0.2` 只提供 manifest API，没有 request runtime 或 VextJS adapter。VextJS 当前未公开 `app.setFetch()`，不能在插件中直接替换内置 `app.fetch`。
+>
+> **今天可用的 VextJS 方案：** 使用 `app.fetch.create()` 创建专用子客户端，再用 `app.extend()` 挂载；它不替换 `app.fetch`，也不依赖尚未发布的 commflow runtime。
+
+## 今天先用 VextJS 的专用 client
+
+下面是 VextJS 已发布 API 的可运行形态，用于为某个下游服务创建独立 client：
+
+```ts
+// src/plugins/service-clients.ts
+import { definePlugin } from 'vextjs';
+
+export default definePlugin({
+  name: 'service-clients',
+  setup(app) {
+    app.extend('userClient', app.fetch.create({
+      baseURL: process.env.USER_SERVICE_URL ?? 'http://user-service:3001',
+      timeout: 5000,
+      retry: 2
+    }));
+  }
+});
+```
+
+这个子 client 是当前 VextJS `app.fetch` 的专用实例，不是 `commflow` client；它不会替换 `app.fetch`。如果你需要立即上线出站调用，请优先使用此方案或内置 `app.fetch`；若要核对当前 `commflow` 包，请看 [当前版本快速开始](./quick-start.md)。
 
 ## 接入前先核对现有能力
 
@@ -18,11 +42,11 @@ VextJS 当前 `app.fetch` 已经承担以下职责。迁移不能只替换调用
 | 出站生命周期 hook 与结构化日志 | hooks / adapter | 保留 method、URL、status、duration、requestId 与错误字段 |
 | `app.fetch.proxy` | VextJS adapter | 保留响应透传、header 白名单、Authorization 显式授权和客户端断开处理 |
 
-## 推荐接入路径
+## 规划中的 commflow 接入路径（不是当前导入）
 
 ### 阶段一：并行挂载
 
-在 VextJS 插件中创建 request client，并通过 `app.extend()` 挂载独立入口。此阶段保留 `app.fetch`，先迁移一个低风险下游服务。
+在 `commflow` 发布 request runtime 后，可在 VextJS 插件中创建 request client，并通过 `app.extend()` 挂载独立入口。此阶段保留 `app.fetch`，先迁移一个低风险下游服务。
 
 ```ts
 import { createCommflowRequestClient } from 'commflow';
@@ -55,7 +79,7 @@ export default definePlugin({
 });
 ```
 
-这是完整功能契约中的接入形态，不是 `commflow@0.0.1` 的可运行导入。并行挂载让你在不改变框架内置行为的前提下验证 request core。
+这是规划功能契约中的接入形态，不是 `commflow@0.0.2` 的可运行导入。并行挂载让你在不改变框架内置行为的前提下验证未来的 request core。
 
 配置文件需要给 `services.user` 明确来源：
 
@@ -119,4 +143,4 @@ request 接入稳定后，再按需要增加：
 
 ## 当前版本怎么使用
 
-如果你正在使用 `commflow@0.0.1`，不要导入本页示例中的 request client。先运行 [当前版本快速开始](./quick-start.md) 验证 manifest；评估完整接入时，以本页能力映射和兼容清单作为检查入口。
+如果你正在使用 `commflow@0.0.2`，不要导入本页规划部分的 request client。先运行 [当前版本快速开始](./quick-start.md) 验证 manifest；今天需要 VextJS 出站 client 时，使用上文的 `app.fetch.create()` + `app.extend()` 方案。

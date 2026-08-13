@@ -1,6 +1,6 @@
 # Errors And Retries
 
-> Complete contract: distinguish HTTP responses, timeout, network, aborted, and secondary hook failures, then choose a recovery strategy for each class. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
+> **Planned APIs:** This page documents error and recovery behavior after runtime release. `commflow@0.0.2` does not provide request, SSE, RPC, or socket runtimes; see [Current Release Quick Start](./quick-start.md) for runnable exports.
 
 ## How To Use This Page
 

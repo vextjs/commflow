@@ -15,21 +15,25 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "sideEffects": false,
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts --clean",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node scripts/smoke.mjs",
-    "docs:install": "npm --prefix website ci",
+    "docs:install": "npm --prefix website ci --ignore-scripts --no-audit --no-fund",
     "docs:dev": "npm --prefix website run dev --",
     "docs:build": "npm --prefix website run build",
     "docs:preview": "npm --prefix website run preview --",
     "verify:docs": "npm run docs:install && npm run docs:build && node scripts/verify-docs.mjs",
-    "verify:package": "npm run typecheck && npm test && npm run pack:dry",
+    "verify:packed-consumer": "node scripts/verify-packed-consumer.mjs",
+    "verify:package": "npm run typecheck && npm test && npm run verify:packed-consumer && npm run pack:dry",
+    "verify:release-notes": "node scripts/verify-release-notes.mjs",
+    "verify:release": "npm run verify:package && npm run verify:docs && npm run verify:release-notes",
     "pack:dry": "npm pack --dry-run",
-    "prepublishOnly": "npm run verify:package"
+    "prepublishOnly": "npm run verify:release"
   },
   "keywords": [
     "commflow",
@@ -59,6 +63,9 @@
   },
   "engines": {
     "node": ">=20.0.0"
+  },
+  "overrides": {
+    "esbuild": "0.28.1"
   },
   "devDependencies": {
     "@types/node": "24.0.13",

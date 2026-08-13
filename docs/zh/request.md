@@ -1,6 +1,6 @@
 # Request
 
-> 完整功能契约：使用 request client 发起一次性调用、配置 target、覆盖单次选项、注入上下文、使用 hook 并处理错误。当前可运行导出见 [当前版本快速开始](./quick-start.md)。
+> **规划 API：** 本页说明 request client 的最终用户用法。`commflow@0.0.2` 尚未导出 request runtime；不要将本页 import 当作当前生产导入。当前可运行导出见 [当前版本快速开始](./quick-start.md)。
 
 ## 适用场景
 

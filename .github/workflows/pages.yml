@@ -62,4 +62,5 @@ jobs:
           BASE="${{ steps.deployment.outputs.page_url }}"
           curl --fail --location --retry 5 --retry-delay 3 "${BASE}"
           curl --fail --location --retry 5 --retry-delay 3 "${BASE%/}/quick-start.html"
+          curl --fail --location --retry 5 --retry-delay 3 "${BASE%/}/zh/quick-start.html"
           curl --fail --location --retry 5 --retry-delay 3 "${BASE%/}/zh/user-manual.html"

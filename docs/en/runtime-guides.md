@@ -1,6 +1,6 @@
 # Feature Overview
 
-> Choose request, SSE, RPC, or socket by the communication task you need to complete. Runnable APIs in the current npm package are listed separately in [Current Version Quick Start](./quick-start.md).
+> **Planned product guide:** Choose request, SSE, RPC, or socket by the communication task you need to complete. `commflow@0.0.2` only provides the manifest API; runnable APIs are listed separately in [Current Release Quick Start](./quick-start.md).
 
 ## Feature Matrix
 
@@ -45,7 +45,7 @@
 
 ## Chapter Entry Points
 
-1. Guide entry: [commflow User Guide](./user-manual.md)
+1. Guide entry: [Product Guide (Planned APIs)](./user-manual.md)
 2. HTTP calls: [Request](./request.md)
 3. Server events: [SSE](./sse.md)
 4. Procedure calls: [RPC](./rpc.md)
@@ -54,6 +54,6 @@
 7. Error recovery: [Errors And Retries](./errors-and-retries.md)
 8. VextJS: [VextJS Adoption](./vext-integration.md)
 
-## Current Version Boundary
+## Current Release Boundary
 
-`commflow@0.0.1` currently only provides the manifest API. Run the current release with [Current Version Quick Start](./quick-start.md), and look up exports in [Manifest API](./manifest-api.md).
+`commflow@0.0.2` currently only provides the manifest API. Run the current release with [Current Release Quick Start](./quick-start.md), and look up exports in [Manifest API](./manifest-api.md).

@@ -1,6 +1,6 @@
 # RPC
 
-> Complete contract: organize RPC calls with routers, procedures, typed clients, streaming, metadata, and resolvers. The user model follows the mature patterns in `vextjs-rpc`. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
+> **Planned APIs:** This page describes the final user workflow for routers, procedures, typed clients, streaming, metadata, and resolvers. The model follows mature `vextjs-rpc` patterns. `commflow@0.0.2` does not yet publish an RPC runtime; see [Current Release Quick Start](./quick-start.md) for runnable exports.
 
 ## When To Use It
 
@@ -156,30 +156,33 @@ for await (const reply of rpc.chat.echo({ roomId: 'room-1' }, messages())) {
 
 ## VextJS Integration
 
-VextJS is the first target consumer for `commflow`. The host route owns the RPC path. `commflow` RPC provides the handler, context bridge, and typed client; it should not hide server entry registration inside a plugin.
+VextJS is the first target consumer for `commflow`. The host route is responsible for the RPC path. `commflow` RPC provides the handler, context bridge, and typed client; it should not hide server entry registration inside a plugin.
+
+> **Planned adapter API:** The modules below show the VextJS adoption shape after the runtime ships. They are not imports you can copy into `commflow@0.0.2`. The stable rule is that the host route owns the `/rpc` path, auth, middleware, OpenAPI, and hot reload; `commflow` only provides a handler, context bridge, and client.
+
+Keep the server entry in a route file. The `src/routes/rpc.ts` filename maps to the `/rpc` prefix, so the subpath is `/`:
 
 ```ts
-import { createCommflowRpcClient, createCommflowRpcHandler, staticResolver } from 'commflow';
-import { definePlugin, defineRoutes } from 'vextjs';
-import { appRpc } from '../contracts/rpc';
+// src/routes/rpc.ts
+import { defineRoutes } from 'vextjs';
+import { appRpcHandler } from '../lib/commflow-rpc-handler';
 
-export const appRpcHandler = createCommflowRpcHandler({
-  router: appRpc,
-  createContext: async ({ app, request }) => ({
-    app,
-    request,
-    services: app.services,
-    auth: request.auth,
-    requestId: request.requestId || request.headers['x-request-id'],
-    traceparent: request.headers.traceparent
-  })
-});
-
-export const rpcRoutes = defineRoutes((app) => {
-  app.post('/rpc', { auth: true }, async (request, response) => {
+export default defineRoutes((app) => {
+  app.post('/', async (request, response) => {
     return appRpcHandler.handleVext(request, response);
   });
 });
+```
+
+Create `appRpcHandler` in a normal application module such as `src/lib/commflow-rpc-handler.ts` with the future `createCommflowRpcHandler()` API. It is not a plugin side effect.
+
+Mount the in-process RPC client in a separate plugin file. The plugin only extends the application; it does not register the server entry:
+
+```ts
+// src/plugins/commflow-rpc.ts
+import { createCommflowRpcClient, staticResolver } from 'commflow';
+import { definePlugin } from 'vextjs';
+import { appRpc } from '../contracts/rpc';
 
 export default definePlugin({
   name: 'commflow-rpc',
@@ -190,17 +193,13 @@ export default definePlugin({
         user: ['http://user-service:3000/rpc'],
         order: ['http://order-service:3000/rpc']
       }),
-      metadata: () => ({
-        source: 'vext'
-      })
+      metadata: () => ({ source: 'vext' })
     }));
   }
 });
 ```
 
-> `appRpcHandler.handleVext()` represents the target VextJS adapter shape. It is not available in `commflow@0.0.1`. The key rule is stable: `/rpc` path ownership, auth, middleware, OpenAPI, and hot reload remain in VextJS routes.
-
-If you only need an in-process VextJS client, mount just the client:
+If you only need an in-process VextJS client, mount just the client; this is still a planned API:
 
 ```ts
 export default definePlugin({
@@ -230,7 +229,7 @@ const rpcHandler = createCommflowRpcHandler({
 });
 ```
 
-Host route owns the RPC path; commflow owns the RPC handler.
+The host route owns the RPC path; commflow owns the RPC handler.
 
 ```ts
 const rpc = createCommflowRpcClient({

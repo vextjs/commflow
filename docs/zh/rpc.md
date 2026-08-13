@@ -1,6 +1,6 @@
 # RPC
 
-> 完整功能契约：使用 router、procedure、typed client、streaming、metadata 和 resolver 组织 RPC 调用；用户心智参考 `vextjs-rpc` 的成熟模型。当前可运行导出见 [当前版本快速开始](./quick-start.md)。
+> **规划 API：** 本页描述 router、procedure、typed client、streaming、metadata 和 resolver 的最终用户用法；用户心智参考 `vextjs-rpc` 的成熟模型。`commflow@0.0.2` 尚未发布 RPC runtime，当前可运行导出见 [当前版本快速开始](./quick-start.md)。
 
 ## 适用场景
 
@@ -156,30 +156,33 @@ for await (const reply of rpc.chat.echo({ roomId: 'room-1' }, messages())) {
 
 ## VextJS 接入
 
-VextJS 是 `commflow` 的首个重点消费者。宿主 route 拥有 RPC 路径；`commflow` RPC 只提供 handler、context bridge 和 typed client，不能由插件隐藏注册服务端入口。
+VextJS 是 `commflow` 的首个重点消费者。宿主 route 负责 RPC 路径；`commflow` RPC 只提供 handler、context bridge 和 typed client，不能由插件隐藏注册服务端入口。
+
+> **规划 adapter API：** 下列模块展示 runtime 发布后的 VextJS 接入形态，不能复制为 `commflow@0.0.2` 的当前导入。关键规则不变：宿主 route 负责 `/rpc` 路径、鉴权、中间件、OpenAPI 和热重载；`commflow` 只提供 handler、context bridge 与 client。
+
+先把服务端入口放在 route 文件中。`src/routes/rpc.ts` 的文件前缀就是 `/rpc`，因此子路径使用 `/`：
 
 ```ts
-import { createCommflowRpcClient, createCommflowRpcHandler, staticResolver } from 'commflow';
-import { definePlugin, defineRoutes } from 'vextjs';
-import { appRpc } from '../contracts/rpc';
+// src/routes/rpc.ts
+import { defineRoutes } from 'vextjs';
+import { appRpcHandler } from '../lib/commflow-rpc-handler';
 
-export const appRpcHandler = createCommflowRpcHandler({
-  router: appRpc,
-  createContext: async ({ app, request }) => ({
-    app,
-    request,
-    services: app.services,
-    auth: request.auth,
-    requestId: request.requestId || request.headers['x-request-id'],
-    traceparent: request.headers.traceparent
-  })
-});
-
-export const rpcRoutes = defineRoutes((app) => {
-  app.post('/rpc', { auth: true }, async (request, response) => {
+export default defineRoutes((app) => {
+  app.post('/', async (request, response) => {
     return appRpcHandler.handleVext(request, response);
   });
 });
+```
+
+`appRpcHandler` 应在普通应用模块（例如 `src/lib/commflow-rpc-handler.ts`）中通过未来的 `createCommflowRpcHandler()` 创建；它不是插件副作用。
+
+再把进程内 RPC client 单独放进插件文件。插件只挂载应用能力，不注册服务端入口：
+
+```ts
+// src/plugins/commflow-rpc.ts
+import { createCommflowRpcClient, staticResolver } from 'commflow';
+import { definePlugin } from 'vextjs';
+import { appRpc } from '../contracts/rpc';
 
 export default definePlugin({
   name: 'commflow-rpc',
@@ -190,17 +193,13 @@ export default definePlugin({
         user: ['http://user-service:3000/rpc'],
         order: ['http://order-service:3000/rpc']
       }),
-      metadata: () => ({
-        source: 'vext'
-      })
+      metadata: () => ({ source: 'vext' })
     }));
   }
 });
 ```
 
-> `appRpcHandler.handleVext()` 表示 VextJS adapter 的目标形态；当前 `commflow@0.0.1` 尚未发布该 runtime。关键规则是：`/rpc` 路径、鉴权、中间件、OpenAPI 和热重载仍由 VextJS 的 route 系统负责。
-
-如果只需要 VextJS 进程内客户端，也可以只挂载 client：
+如果只需要 VextJS 进程内客户端，也可以只挂载 client；这同样是规划 API：
 
 ```ts
 export default definePlugin({
@@ -230,7 +229,7 @@ const rpcHandler = createCommflowRpcHandler({
 });
 ```
 
-Host route owns the RPC path；commflow owns the RPC handler.
+宿主 route 负责 RPC 路径；commflow 负责 RPC handler。
 
 ```ts
 const rpc = createCommflowRpcClient({

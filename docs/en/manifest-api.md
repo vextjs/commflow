@@ -1,6 +1,6 @@
 # Manifest API
 
-`commflow@0.0.1` currently exposes a manifest API. The manifest describes the planned communication surface, but it is not a request, SSE, RPC, or socket runtime client.
+`commflow@0.0.2` currently exposes a manifest API. The manifest describes the planned communication surface, but it is not a request, SSE, RPC, or socket runtime client.
 
 ## Import
 
@@ -57,7 +57,7 @@ Treat the manifest as descriptive metadata. It is useful for documentation, prob
 
 ## What This API Does Not Do
 
-`commflow@0.0.1` does not yet ship runtime clients. That means there is currently no supported import for:
+`commflow@0.0.2` does not yet ship runtime clients. That means there is currently no supported import for:
 
 - request execution
 - timeout or retry policies

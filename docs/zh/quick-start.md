@@ -1,6 +1,6 @@
 # 当前版本快速开始
 
-如果你第一次使用 `commflow`，请从本页开始。本页只展示 `commflow@0.0.1` 已经存在并可运行的 API。
+如果你第一次使用 `commflow`，请从本页开始。本页只展示 `commflow@0.0.2` 已经存在并可运行的 API。
 
 ## 安装
 
@@ -96,7 +96,7 @@ manifest 描述的是项目方向，不是已经发布的 runtime client：
 
 ## 当前还不包含什么
 
-`commflow@0.0.1` 还没有发布 request runtime client。不要把 preview 文档里的 planned API 名称当作生产 import 使用。
+`commflow@0.0.2` 还没有发布 request runtime client。不要把规划 API 文档里的名称当作生产 import 使用。
 
 ## 下一步
 

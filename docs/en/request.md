@@ -1,6 +1,6 @@
 # Request
 
-> Complete contract: create a request client, send one-shot calls, configure targets, override one call, provide context, use hooks, and handle errors. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
+> **Planned APIs:** This page documents the final request-client workflow. `commflow@0.0.2` does not export a request runtime; do not use its imports as current production imports. See [Current Release Quick Start](./quick-start.md) for runnable exports.
 
 ## When To Use It
 

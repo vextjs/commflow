@@ -1,6 +1,8 @@
-# commflow User Guide
+# commflow Product Guide (Planned APIs)
 
-> This guide describes the complete `commflow` user contract. Runnable exports and installation checks for the current npm release live in [Current Version Quick Start](./quick-start.md), separate from feature workflows.
+> **Planned APIs:** This guide describes the final user-facing `commflow` contract. request, SSE, RPC, socket, and the VextJS adapter are not published by `commflow@0.0.2` and must not be used as current production imports.
+>
+> **Runnable today:** Start with [Current Release Quick Start](./quick-start.md) for installation checks and released exports.
 
 ## What commflow Helps You Do
 
@@ -44,7 +46,7 @@ Requirements:
 | Node.js | Package runtime requirement is `>=20.0.0`. |
 | Module format | ESM-first. |
 | Framework | The core package stays framework-agnostic and does not depend on VextJS. |
-| Current package capability | `0.0.1` currently only exposes the manifest API. |
+| Current package capability | `0.0.2` currently only exposes the manifest API. |
 
 ## Choosing A Feature
 
@@ -66,19 +68,11 @@ All communication styles share the same context, target, error, and observabilit
 4. Dispatch a call or establish a connection.
 5. Handle responses, events, errors, and cleanup.
 
-> Complete contract: the example below belongs to the request API described by this guide. If you use `commflow@0.0.1`, use the manifest example in [Current Version Quick Start](./quick-start.md) instead.
-
-```ts
-const client = createCommflowRequestClient({
-  baseURL: 'https://api.example.com',
-  timeout: 5000,
-  retry: 2
-});
-```
+> The feature chapters below document planned APIs. To run the current package, use the manifest example in [Current Release Quick Start](./quick-start.md); use the client examples only after their runtime APIs are released.
 
 The configuration guide marks which transports support each capability and why a field is N/A when it does not apply.
 
-## Complete Feature Chapters
+## Planned Feature Chapters
 
 | Feature | Usage chapter | Core question |
 | --- | --- | --- |
@@ -98,9 +92,9 @@ Configuration is a core user feature, not an internal implementation detail. Rea
 
 VextJS is the first target consumer. Adoption focuses on preserving existing `app.fetch` timeout, retry, proxy, request context, and hook behavior. See [VextJS Adoption](./vext-integration.md) for prerequisites and the compatibility path.
 
-## Current Version Boundary
+## Current Release Boundary
 
-`commflow@0.0.1` is still a skeleton package:
+`commflow@0.0.2` is still a skeleton package:
 
 | Capability | Current state | Read |
 | --- | --- | --- |
@@ -111,4 +105,4 @@ VextJS is the first target consumer. Adoption focuses on preserving existing `ap
 | socket runtime | Not released | [Socket](./socket.md) |
 | VextJS adapter | Not released | [VextJS Adoption](./vext-integration.md) |
 
-When you need runnable code now, start with [Current Version Quick Start](./quick-start.md). When you need the complete product model, continue through the feature chapters in this guide.
+When you need runnable code now, start with [Current Release Quick Start](./quick-start.md). When you need the complete product model, continue through the feature chapters in this guide.

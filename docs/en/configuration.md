@@ -1,6 +1,6 @@
 # Configuration
 
-> Complete contract: configure communication behavior at client, target, per-call, and adapter layers. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
+> **Planned APIs:** This page documents client, target, per-call, and adapter configuration after runtime release. `commflow@0.0.2` has no runtime configuration surface; see [Current Release Quick Start](./quick-start.md) for runnable exports.
 
 ## How To Use This Page
 
@@ -110,8 +110,8 @@ VextJS is the first target consumer, but the core package should not be tied to 
 | `propagateRequestId` | VextJS adapter | Controls whether the Vext request context propagates requestId. |
 | `proxy` / `fetch hook` compatibility | VextJS adapter | Keeps behavior stable while replacing `app.fetch`. |
 
-## Current Version Note
+## Current Release Note
 
-`commflow@0.0.1` has no runtime configuration surface. You do not need environment variables, proxy settings, retry policies, or VextJS integration options to use the current package.
+`commflow@0.0.2` has no runtime configuration surface. You do not need environment variables, proxy settings, retry policies, or VextJS integration options to use the current package.
 
-If you only want to verify the released package, read [Current Version Quick Start](./quick-start.md). To understand how configuration affects recovery, continue to [Errors And Retries](./errors-and-retries.md).
+If you only want to verify the released package, read [Current Release Quick Start](./quick-start.md). To understand how configuration affects recovery, continue to [Errors And Retries](./errors-and-retries.md).

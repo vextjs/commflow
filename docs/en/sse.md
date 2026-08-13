@@ -1,6 +1,6 @@
 # SSE
 
-> Complete contract: subscribe to server event streams and handle event types, reconnect, errors, closing, and cleanup. See [Current Version Quick Start](./quick-start.md) for runnable exports in the current release.
+> **Planned APIs:** This page documents the final SSE workflow. `commflow@0.0.2` does not export an SSE runtime; do not use its imports as current production imports. See [Current Release Quick Start](./quick-start.md) for runnable exports.
 
 ## When To Use It
 

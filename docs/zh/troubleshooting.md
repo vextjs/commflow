@@ -1,6 +1,6 @@
 # FAQ 与排错
 
-本页覆盖 `commflow@0.0.1` 新用户最容易遇到的问题。
+本页覆盖 `commflow@0.0.2` 新用户最容易遇到的问题。
 
 ## Node.js 版本
 
@@ -30,7 +30,7 @@ const { createCommflowManifest } = await import('commflow');
 
 ## 为什么没有 request client 导出
 
-这是 `commflow@0.0.1` 的预期状态。
+这是 `commflow@0.0.2` 的预期状态。
 
 当前已发布 API 只包含 manifest metadata：
 
@@ -42,7 +42,7 @@ request timeout、retry、proxy、hooks、SSE、RPC 和 socket runtime client �
 
 ## 配置
 
-`commflow@0.0.1` 还没有运行时配置面，因为 runtime clients 尚未发布。
+`commflow@0.0.2` 还没有运行时配置面，因为 runtime clients 尚未发布。
 
 使用当前 manifest API 不需要环境变量、配置文件、proxy 设置、retry policy 或 VextJS integration options。
 
@@ -51,7 +51,7 @@ request timeout、retry、proxy、hooks、SSE、RPC 和 socket runtime client �
 按你的目标选择入口：
 
 - [当前版本快速开始](./quick-start.md)
-- [完整用户手册](./user-manual.md)
+- [产品功能手册（规划 API）](./user-manual.md)
 - [功能总览](./runtime-guides.md)
 - [Manifest API](./manifest-api.md)
 - [能力状态](./transports.md)

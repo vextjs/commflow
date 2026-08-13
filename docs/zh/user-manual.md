@@ -1,6 +1,8 @@
-# commflow 用户手册
+# commflow 产品功能手册（规划 API）
 
-> 本手册描述 `commflow` 的完整用户契约。当前 npm 版本的可运行导出与安装验证集中在 [当前版本快速开始](./quick-start.md)，不会混入各功能的使用步骤。
+> **规划 API：** 本手册描述 `commflow` 最终面向用户的完整功能契约。request、SSE、RPC、socket 和 VextJS adapter 尚未由 `commflow@0.0.2` 发布，不能作为当前生产导入。
+>
+> **当前可运行：** 安装验证和已发布导出请先看 [当前版本快速开始](./quick-start.md)。
 
 ## commflow 能帮你完成什么
 
@@ -44,7 +46,7 @@ npm install commflow
 | Node.js | package runtime 要求为 `>=20.0.0`。 |
 | 模块格式 | ESM 优先。 |
 | 框架 | core 包保持 framework-agnostic，不依赖 VextJS。 |
-| 当前包能力 | `0.0.1` 当前仅可执行 manifest API。 |
+| 当前包能力 | `0.0.2` 当前仅可执行 manifest API。 |
 
 ## 功能选择
 
@@ -66,19 +68,11 @@ npm install commflow
 4. 发起调用或建立连接。
 5. 处理响应、事件、错误和关闭。
 
-> 完整功能契约：下面的示例属于本手册描述的 request API。若你正在使用 `commflow@0.0.1`，请改用 [当前版本快速开始](./quick-start.md) 中的 manifest 示例。
-
-```ts
-const client = createCommflowRequestClient({
-  baseURL: 'https://api.example.com',
-  timeout: 5000,
-  retry: 2
-});
-```
+> 下面的功能章节是规划 API 的使用说明。要运行当前包，请使用 [当前版本快速开始](./quick-start.md) 中的 manifest 示例；未来 runtime 发布后再使用各章节中的 client 示例。
 
 同一套配置文档会标清每项能力适用于哪些通信方式；不适用的地方会写明 N/A 理由，避免 SSE/socket 被迫承载 request 专属字段。
 
-## 完整功能章节
+## 规划功能章节
 
 | 功能 | 用户手册章节 | 核心问题 |
 | --- | --- | --- |
@@ -100,7 +94,7 @@ VextJS 是 `commflow` 的首个重点消费者。接入时重点核对原有 `ap
 
 ## 当前版本边界
 
-当前 `commflow@0.0.1` 仍是骨架包：
+当前 `commflow@0.0.2` 仍是骨架包：
 
 | 能力 | 当前状态 | 用户应该看 |
 | --- | --- | --- |

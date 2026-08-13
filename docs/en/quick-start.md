@@ -1,6 +1,6 @@
-# Current Version Quick Start
+# Current Release Quick Start
 
-If this is your first time using `commflow`, start here. This page only shows APIs that exist in `commflow@0.0.1`.
+If this is your first time using `commflow`, start here. This page only shows APIs that exist in `commflow@0.0.2`.
 
 ## Install
 
@@ -96,7 +96,7 @@ The manifest describes the current project direction, not released runtime clien
 
 ## What This Does Not Include Yet
 
-`commflow@0.0.1` does not yet provide a request runtime client. Do not use planned API names from preview documents as production imports.
+`commflow@0.0.2` does not yet provide a request runtime client. Do not use planned API names as production imports.
 
 ## Next Steps
 

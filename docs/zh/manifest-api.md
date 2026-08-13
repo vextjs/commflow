@@ -1,6 +1,6 @@
 # Manifest API
 
-`commflow@0.0.1` 当前暴露的是 manifest API。manifest 用来描述计划中的通信能力边界，但它还不是 request、SSE、RPC 或 socket 的运行时 client。
+`commflow@0.0.2` 当前暴露的是 manifest API。manifest 用来描述计划中的通信能力边界，但它还不是 request、SSE、RPC 或 socket 的运行时 client。
 
 ## 导入
 
@@ -57,7 +57,7 @@ const manifest = createCommflowManifest();
 
 ## 这个 API 不做什么
 
-`commflow@0.0.1` 还没有发布运行时 client。也就是说，当前还没有受支持的导入入口用于：
+`commflow@0.0.2` 还没有发布运行时 client。也就是说，当前还没有受支持的导入入口用于：
 
 - 发起 request
 - timeout 或 retry 策略

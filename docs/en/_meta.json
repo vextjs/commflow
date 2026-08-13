@@ -6,12 +6,36 @@
   },
   {
     "type": "section-header",
-    "label": "Get Started"
+    "label": "Current Release 0.0.2"
+  },
+  {
+    "type": "file",
+    "name": "quick-start",
+    "label": "Quick Start"
+  },
+  {
+    "type": "file",
+    "name": "manifest-api",
+    "label": "Manifest API Reference"
+  },
+  {
+    "type": "file",
+    "name": "transports",
+    "label": "Capability Status"
+  },
+  {
+    "type": "file",
+    "name": "troubleshooting",
+    "label": "Troubleshooting"
+  },
+  {
+    "type": "section-header",
+    "label": "Product Guide (Planned APIs)"
   },
   {
     "type": "file",
     "name": "user-manual",
-    "label": "User Guide"
+    "label": "Product Guide"
   },
   {
     "type": "file",
@@ -20,7 +44,7 @@
   },
   {
     "type": "section-header",
-    "label": "Communication"
+    "label": "Communication (Planned APIs)"
   },
   {
     "type": "file",
@@ -44,7 +68,7 @@
   },
   {
     "type": "section-header",
-    "label": "Configuration & Reliability"
+    "label": "Configuration & Reliability (Planned APIs)"
   },
   {
     "type": "file",
@@ -57,13 +81,8 @@
     "label": "Errors And Retries"
   },
   {
-    "type": "file",
-    "name": "troubleshooting",
-    "label": "Troubleshooting"
-  },
-  {
     "type": "section-header",
-    "label": "VextJS"
+    "label": "VextJS: Current Option & Planned Adoption"
   },
   {
     "type": "file",
@@ -72,22 +91,12 @@
   },
   {
     "type": "section-header",
-    "label": "Current Version 0.0.1"
+    "label": "Documentation"
   },
   {
     "type": "file",
-    "name": "quick-start",
-    "label": "Quick Start"
-  },
-  {
-    "type": "file",
-    "name": "manifest-api",
-    "label": "Manifest API Reference"
-  },
-  {
-    "type": "file",
-    "name": "transports",
-    "label": "Capability Status"
+    "name": "doc-index",
+    "label": "Documentation Index"
   },
   {
     "type": "section-header",
@@ -97,13 +106,5 @@
     "type": "file",
     "name": "request-preview",
     "label": "Request Draft"
-  },
-  {
-    "type": "divider"
-  },
-  {
-    "type": "file",
-    "name": "doc-index",
-    "label": "Documentation Index"
   }
 ]

@@ -1,6 +1,6 @@
 # 错误与重试
 
-> 完整功能契约：区分 HTTP 响应、timeout、network、aborted 与 hook secondary failure，并为每类失败选择恢复策略。当前可运行导出见 [当前版本快速开始](./quick-start.md)。
+> **规划 API：** 本页说明 runtime 发布后的错误与恢复策略。`commflow@0.0.2` 尚未提供 request、SSE、RPC 或 socket runtime；当前可运行导出见 [当前版本快速开始](./quick-start.md)。
 
 ## 如何使用本页
 

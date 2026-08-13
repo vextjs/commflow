@@ -3,8 +3,8 @@ import { defineConfig } from '@rspress/core';
 import { pluginSitemap } from '@rspress/plugin-sitemap';
 
 const englishNav = [
-  { text: 'User Guide', link: '/user-manual' },
-  { text: 'Current Version', link: '/quick-start' },
+  { text: 'Current Release 0.0.2', link: '/quick-start' },
+  { text: 'Product Guide (Planned APIs)', link: '/user-manual' },
   {
     text: 'Project',
     items: [
@@ -21,8 +21,8 @@ const englishNav = [
 ];
 
 const chineseNav = [
-  { text: '用户手册', link: '/zh/user-manual' },
-  { text: '当前版本', link: '/zh/quick-start' },
+  { text: '当前发布版本 0.0.2', link: '/zh/quick-start' },
+  { text: '产品功能手册（规划 API）', link: '/zh/user-manual' },
   {
     text: '项目',
     items: [
@@ -41,14 +41,23 @@ const chineseNav = [
 const englishSidebar = {
   '/': [
     {
-      text: 'Get Started',
+      text: 'Current Release 0.0.2',
       items: [
-        { text: 'User Guide', link: '/user-manual' },
+        { text: 'Quick Start', link: '/quick-start' },
+        { text: 'Manifest API Reference', link: '/manifest-api' },
+        { text: 'Capability Status', link: '/transports' },
+        { text: 'Troubleshooting', link: '/troubleshooting' }
+      ]
+    },
+    {
+      text: 'Product Guide (Planned APIs)',
+      items: [
+        { text: 'Product Guide', link: '/user-manual' },
         { text: 'Feature Overview', link: '/runtime-guides' }
       ]
     },
     {
-      text: 'Communication',
+      text: 'Communication (Planned APIs)',
       items: [
         { text: 'Request', link: '/request' },
         { text: 'SSE', link: '/sse' },
@@ -57,25 +66,22 @@ const englishSidebar = {
       ]
     },
     {
-      text: 'Configuration & Reliability',
+      text: 'Configuration & Reliability (Planned APIs)',
       items: [
         { text: 'Configuration', link: '/configuration' },
-        { text: 'Errors And Retries', link: '/errors-and-retries' },
-        { text: 'Troubleshooting', link: '/troubleshooting' }
+        { text: 'Errors And Retries', link: '/errors-and-retries' }
       ]
     },
     {
-      text: 'VextJS',
+      text: 'VextJS: Current Option & Planned Adoption',
       items: [
         { text: 'VextJS Adoption', link: '/vext-integration' }
       ]
     },
     {
-      text: 'Current Version 0.0.1',
+      text: 'Documentation',
       items: [
-        { text: 'Quick Start', link: '/quick-start' },
-        { text: 'Manifest API Reference', link: '/manifest-api' },
-        { text: 'Capability Status', link: '/transports' }
+        { text: 'Documentation Index', link: '/doc-index' }
       ]
     },
     {
@@ -90,14 +96,23 @@ const englishSidebar = {
 const chineseSidebar = {
   '/zh/': [
     {
-      text: '开始使用',
+      text: '当前发布版本 0.0.2',
       items: [
-        { text: '用户手册', link: '/zh/user-manual' },
+        { text: '快速开始', link: '/zh/quick-start' },
+        { text: 'Manifest API 参考', link: '/zh/manifest-api' },
+        { text: '能力状态', link: '/zh/transports' },
+        { text: 'FAQ 与排错', link: '/zh/troubleshooting' }
+      ]
+    },
+    {
+      text: '产品功能手册（规划 API）',
+      items: [
+        { text: '产品功能手册', link: '/zh/user-manual' },
         { text: '功能总览', link: '/zh/runtime-guides' }
       ]
     },
     {
-      text: '通信方式',
+      text: '通信方式（规划 API）',
       items: [
         { text: 'Request', link: '/zh/request' },
         { text: 'SSE', link: '/zh/sse' },
@@ -106,25 +121,22 @@ const chineseSidebar = {
       ]
     },
     {
-      text: '配置与可靠性',
+      text: '配置与可靠性（规划 API）',
       items: [
         { text: '配置指南', link: '/zh/configuration' },
-        { text: '错误与重试', link: '/zh/errors-and-retries' },
-        { text: 'FAQ 与排错', link: '/zh/troubleshooting' }
+        { text: '错误与重试', link: '/zh/errors-and-retries' }
       ]
     },
     {
-      text: 'VextJS 接入',
+      text: 'VextJS：当前替代与规划接入',
       items: [
         { text: '接入 commflow', link: '/zh/vext-integration' }
       ]
     },
     {
-      text: '当前版本 0.0.1',
+      text: '文档入口',
       items: [
-        { text: '快速开始', link: '/zh/quick-start' },
-        { text: 'Manifest API 参考', link: '/zh/manifest-api' },
-        { text: '能力状态', link: '/zh/transports' }
+        { text: '文档地图', link: '/zh/doc-index' }
       ]
     },
     {

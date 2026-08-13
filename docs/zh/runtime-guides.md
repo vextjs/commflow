@@ -1,6 +1,6 @@
 # 功能总览
 
-> 按你要完成的通信任务选择 request、SSE、RPC 或 socket。当前 npm 包的可运行能力单独列在 [当前版本快速开始](./quick-start.md)。
+> **规划功能手册：** 按你要完成的通信任务选择 request、SSE、RPC 或 socket。`commflow@0.0.2` 当前只提供 manifest API；可运行能力单独列在 [当前版本快速开始](./quick-start.md)。
 
 ## 功能矩阵
 
@@ -49,7 +49,7 @@ Transport Scenario Coverage Matrix：
 
 ## 章节入口
 
-1. 手册入口：[commflow 用户手册](./user-manual.md)
+1. 手册入口：[产品功能手册（规划 API）](./user-manual.md)
 2. HTTP 调用：[Request](./request.md)
 3. 服务端事件：[SSE](./sse.md)
 4. 过程调用：[RPC](./rpc.md)
@@ -60,4 +60,4 @@ Transport Scenario Coverage Matrix：
 
 ## 当前版本边界
 
-`commflow@0.0.1` 当前只提供 manifest API。立即运行当前版本请看 [当前版本快速开始](./quick-start.md)，查询导出字段请看 [Manifest API](./manifest-api.md)。
+`commflow@0.0.2` 当前只提供 manifest API。立即运行当前版本请看 [当前版本快速开始](./quick-start.md)，查询导出字段请看 [Manifest API](./manifest-api.md)。

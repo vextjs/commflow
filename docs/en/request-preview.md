@@ -17,7 +17,7 @@ Today, you can:
 
 ## What Not To Import Yet
 
-Do not import request runtime names from `commflow@0.0.1`. The package does not yet export a request client, retry policy, timeout helper, proxy selector, hook runner, or VextJS adapter.
+Do not import request runtime names from `commflow@0.0.2`. The package does not yet export a request client, retry policy, timeout helper, proxy selector, hook runner, or VextJS adapter.
 
 If you need to verify the current package, use [Quick Start](./quick-start.md) instead.
 
@@ -45,8 +45,8 @@ This page does not promise:
 - a migration path from VextJS `app.fetch`
 - production support for timeout, retry, proxy, or hook behavior
 
-Treat these details as production imports only after [Current Version Quick Start](./quick-start.md) and release notes list them as released.
+Treat these details as production imports only after [Current Release Quick Start](./quick-start.md) and release notes list them as released.
 
 ## How To Tell When It Is Available
 
-Use current-version documentation as authority. An import path, option, return shape, or failure behavior is usable only after it appears in [Current Version Quick Start](./quick-start.md) or the matching release API reference. [Request](./request.md) remains the complete task guide.
+Use current-release documentation as authority. An import path, option, return shape, or failure behavior is usable only after it appears in [Current Release Quick Start](./quick-start.md) or the matching release API reference. [Request](./request.md) remains the complete task guide.

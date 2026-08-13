@@ -1,14 +1,14 @@
 # Capability Status
 
-This page compares exports in `commflow@0.0.1` with the four communication families in the complete user guide, so you can tell which code runs today.
+This page compares exports in `commflow@0.0.2` with the four communication families in the planned product guide, so you can tell which code runs today.
 
 ## How To Read This Map
 
-Use this page to understand the product direction, not as a list of runtime APIs already available in `commflow@0.0.1`.
+Use this page to understand the product direction, not as a list of runtime APIs already available in `commflow@0.0.2`.
 
 ## Current Vs Complete Contract
 
-| Family | Current `0.0.1` state | Complete contract | Use it today? |
+| Family | Current `0.0.2` state | Planned contract | Use it today? |
 | --- | --- | --- | --- |
 | `request` | Manifest metadata only | One-shot request/response orchestration with timeout, retry, trace, proxy, and hooks | Use metadata only. Do not import a request client yet. |
 | `sse` | Manifest metadata only | Server-to-client event streams | Use metadata only. Runtime support is not released. |
@@ -41,4 +41,4 @@ The complete request contract targets one-shot request/response flows and covers
 
 ## Current Release Boundary
 
-`commflow@0.0.1` only exposes channel metadata. Run current code from [Current Version Quick Start](./quick-start.md); read [Request](./request.md), [SSE](./sse.md), [RPC](./rpc.md), and [Socket](./socket.md) for the complete workflows.
+`commflow@0.0.2` only exposes channel metadata. Run current code from [Current Release Quick Start](./quick-start.md); read [Request](./request.md), [SSE](./sse.md), [RPC](./rpc.md), and [Socket](./socket.md) for planned workflows.

@@ -1,13 +1,13 @@
 [
   {
-    "text": "用户手册",
-    "link": "/zh/user-manual",
-    "activeMatch": "^/zh/(user-manual|runtime-guides|request|sse|rpc|socket|configuration|errors-and-retries|vext-integration|troubleshooting|request-preview|doc-index)"
+    "text": "当前发布版本 0.0.2",
+    "link": "/zh/quick-start",
+    "activeMatch": "^/zh/(quick-start|manifest-api|transports|troubleshooting)"
   },
   {
-    "text": "当前版本",
-    "link": "/zh/quick-start",
-    "activeMatch": "^/zh/(quick-start|manifest-api|transports)"
+    "text": "产品功能手册（规划 API）",
+    "link": "/zh/user-manual",
+    "activeMatch": "^/zh/(user-manual|runtime-guides|request|sse|rpc|socket|configuration|errors-and-retries|vext-integration|request-preview)"
   },
   {
     "text": "项目",

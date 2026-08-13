@@ -17,7 +17,7 @@ request runtime 是 `commflow` 计划落地的第一个真实运行时模块。�
 
 ## 现在不要导入什么
 
-不要从 `commflow@0.0.1` 导入 request runtime 名称。当前包还没有导出 request client、retry policy、timeout helper、proxy selector、hook runner 或 VextJS adapter。
+不要从 `commflow@0.0.2` 导入 request runtime 名称。当前包还没有导出 request client、retry policy、timeout helper、proxy selector、hook runner 或 VextJS adapter。
 
 如果你只是想验证当前包是否可用，请使用 [快速上手](./quick-start.md)。
 
